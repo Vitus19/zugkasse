@@ -501,6 +501,11 @@ section>.search{margin-bottom:12px}
 .mx td:first-child{max-width:104px;font-size:14px;padding-left:8px}
 .mx td:not(:first-child) .cell,.mx td button{transform:none}
 .mx td:first-child{max-width:92px;font-size:13px;padding-left:6px}
+
+.hsplit{display:flex;gap:0;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.18)}
+.hsplit>div{flex:1}
+.hsplit span{display:block;font-size:12px;line-height:16px;color:#cfe0d5}
+.hsplit b{display:block;font-size:16px;line-height:24px;font-weight:700;color:#fff;margin-top:2px}
 </style>
 </head>
 <body>
@@ -788,19 +793,18 @@ function stat3(a){return '<div class="stat3">'+a.map(function(x){return '<div><s
 function sect(title,body,right){return '<section class="sect"><div class="mh"><span>'+title+'</span>'+(right||'')+'</div>'+body+'</section>'}
 
 function vHome(){
-  var bal=balance(),o=openTotal(),oc=openCount(),pay=am().filter(function(p){return rate(p)>0}),mp=pay.filter(function(p){return beitragPaid(p,CUR)}).length,np=pay.length||1;
-  var rk=finesBy(S.settings.saison).slice(0,3),mx=rk.length?rk[0][1]:1;
-  var last=S.bookings.slice().sort(function(a,b){return b.date<a.date?-1:b.date>a.date?1:b.id-a.id}).slice(0,4);
+  var bal=balance(),o=openTotal(),oc=openCount(),pay=am().filter(function(p){return rate(p)>0}),mp=pay.filter(function(p){return beitragPaid(p,CUR)}).length;
+  var last=S.bookings.slice().sort(function(a,b){return b.date<a.date?-1:b.date>a.date?1:b.id-a.id}).slice(0,5);
+  var lb=S.meta.lastBackup,oldBk=!(lb&&daysSince(lb)<=14);
+  var att='';
+  if(ui.autoNew>0)att+='<button class="row" data-act="goReg"><div class="ic">'+ICON.repeat+'</div><div class="main"><div class="t">'+ui.autoNew+(ui.autoNew===1?' Buchung':' Buchungen')+' automatisch angelegt</div><div class="s">Aus euren Regeln</div></div><i class="chev">'+ICON.chev+'</i></button>';
+  if(oc>0)att+='<button class="row" data-act="goOpen"><div class="ic">'+ICON.send+'</div><div class="main"><div class="t">Offene Posten</div><div class="s">'+oc+' offen · Beiträge '+mp+'/'+pay.length+'</div></div><div class="end"><div class="amt warnc">'+eur(o)+'</div></div><i class="chev">'+ICON.chev+'</i></button>';
+  if(oldBk)att+='<button class="row" data-act="settings"><div class="ic">'+ICON.repeat+'</div><div class="main"><div class="t">'+(lb?'Sicherung ist '+daysSince(lb)+' Tage alt':'Noch keine Sicherung')+'</div><div class="s">Jetzt in den Einstellungen sichern</div></div><i class="chev">'+ICON.chev+'</i></button>';
   return ''+
-  '<section class="card hero"><div class="sub">Kassenstand</div><div class="big '+(bal<0?'neg':'')+'">'+eur(bal)+'</div></section>'+
-  (ui.autoNew>0?'<div class="list"><button class="row" data-act="goReg"><div class="main"><div class="t">'+ui.autoNew+(ui.autoNew===1?' Buchung':' Buchungen')+' automatisch angelegt</div><div class="s">Aus euren regelmäßigen Regeln</div></div><i class="chev">'+ICON.chev+'</i></button></div>':'')+
+  '<section class="card hero"><div class="sub">Kassenstand</div><div class="big '+(bal<0?'neg':'')+'">'+eur(bal)+'</div><div class="hsplit"><div><span>Einnahmen '+TODAY.slice(0,4)+'</span><b>+ '+eur(yearSum(1))+'</b></div><div><span>Ausgaben '+TODAY.slice(0,4)+'</span><b>− '+eur(yearSum(-1))+'</b></div></div></section>'+
   '<div class="qa"><button data-act="q" data-v="beit"><i>'+ICON.beit+'</i>Beitrag</button><button data-act="q" data-v="aus"><i>'+ICON.ausg+'</i>Ausgabe</button><button data-act="q" data-v="fine"><i>'+ICON.strafen+'</i>Strafe</button><button data-act="remindAll"><i>'+ICON.send+'</i>Erinnern</button></div>'+
-  '<div class="stat2"><div><span>Einnahmen '+TODAY.slice(0,4)+'</span><b class="pos">+ '+eur(yearSum(1))+'</b></div><div><span>Ausgaben '+TODAY.slice(0,4)+'</span><b class="neg">− '+eur(yearSum(-1))+'</b></div></div>'+
-  '<div class="list"><button class="row" data-act="goOpen"><div class="main"><div class="t">Offene Posten</div><div class="s">'+oc+' offen: Beiträge, Strafen, Rechnungen</div></div><div class="amt warnc">'+eur(o)+'</div><i class="chev">'+ICON.chev+'</i></button></div>'+
-  sect('Beiträge '+mlong(CUR),'<div class="bar thick"><i style="width:'+(mp/np*100)+'%"></i></div><div class="barnote"><span>'+mp+' von '+pay.length+' bezahlt</span><b>'+Math.round(mp/np*100)+' %</b></div>')+
-  sect('Zugschnulli '+esc(S.settings.saison),rk.length?rk.map(function(r,i){return lrow(r[0],r[1],mx,i===0?'lead':'',eur(r[1]),(i+1)+'. Platz')}).join(''):'<div class="note">Noch keine Strafen in dieser Saison.</div>','<button type="button" class="lnk" data-act="tab" data-v="strafen">Alle</button>')+
-  '<section><div class="mh"><span>Zuletzt gebucht</span><button type="button" class="lnk" data-act="tab" data-v="kasse">Alle</button></div><div class="list">'+last.map(bookRow).join('')+'</div></section>'+
-  backupHint();
+  (att?'<section><div class="mh"><span>Braucht Aufmerksamkeit</span></div><div class="list">'+att+'</div></section>':'')+
+  '<section><div class="mh"><span>Zuletzt gebucht</span><button type="button" class="lnk" data-act="tab" data-v="kasse">Alle</button></div><div class="list">'+last.map(bookRow).join('')+'</div></section>';
 }
 
 function daysSince(d){return Math.round((new Date(TODAY+'T00:00:00')-new Date(d+'T00:00:00'))/864e5)}
