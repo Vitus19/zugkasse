@@ -258,11 +258,41 @@ nav .navplus svg{width:26px;height:26px;stroke-width:2.4}
 .row .pill.ok{color:var(--good)}
 main>section+section,#view>section+section{margin-top:4px}
 section>.mh{padding-top:8px}
+
+
+/* ===== Hierarchie: eine Schriftleiter für die ganze App ===== */
+/* Seitentitel 24/700 · Abschnitt 16/700 · Zeilentitel 15/600 · Zusatz 13/400 muted · Kleintext 12 */
+header{align-items:center}
+header #back{margin-right:4px}
+header .hd{flex:1;min-width:0}
+body.subpage nav{display:none}
+body.subpage #app{padding-bottom:32px}
+.set{display:flex;flex-direction:column;gap:20px}
+.set .card{background:var(--surface);padding:16px 16px 4px}
+.set .card .f{margin-bottom:12px}
+.set .card .f input,.set .card .f select{background:#fff}
+.set .card .note{margin:0 0 12px}
+.set .card .acts{margin:0 0 12px}
+.btn.wide{width:100%;min-height:48px}
+.card h2{font:700 16px/24px var(--body);margin:0 0 12px}
+.card .sub{font:400 13px/18px var(--body)}
+.card .note,.note{font:400 13px/18px var(--body);color:var(--muted)}
+.card.row .t{font:600 15px/20px var(--body)}
+.card.row .s{font:400 13px/18px var(--body);color:var(--muted)}
+.card.row .amt{font:700 20px/28px var(--body)}
+.rank{font:500 15px/20px var(--body)}
+.rank b{font:700 15px/20px var(--body)}
+.f label{font:500 13px/18px var(--body);color:var(--muted);margin-bottom:4px}
+
+[hidden]{display:none!important}
+.acts.wrap{display:flex;flex-wrap:wrap;gap:8px}
+.acts.wrap .btn{flex:1 1 auto;white-space:nowrap}
+.set .card .acts.wrap{margin-bottom:16px}
 </style>
 </head>
 <body>
 <div id="app">
-  <header><div class="hd"><span class="tag">Tackhütter Jägermeister</span><h1 id="ttl">Zugkasse</h1></div><button class="hbtn" data-act="settings" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
+  <header><button class="hbtn" id="back" data-act="back" aria-label="Zurück" hidden><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="hd"><span class="tag">Tackhütter Jägermeister</span><h1 id="ttl">Zugkasse</h1></div><button class="hbtn" data-act="settings" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
   <main id="view"></main>
   <nav id="nav" aria-label="Hauptmenü"></nav>
 </div>
@@ -496,6 +526,13 @@ var ICON={
   outt:'<svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg>',
   chev:'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
   box:'<svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v9l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v9"/></svg>',
+  crown:'<svg viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>',
+  heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>',
+  pct:'<svg viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg>',
+  target:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></svg>',
+  cash:'<svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 10v4M17.5 10v4"/></svg>',
+  haus:'<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>',
+  gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/></svg>',
   plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
   beit:'<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>',
   ausg:'<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>',
@@ -518,17 +555,22 @@ function vHome(){
   '<section class="card"><h2>Beiträge '+mlong(CUR)+'</h2><div style="display:flex;justify-content:space-between;margin-bottom:8px"><span>'+mp+' von '+pay.length+' bezahlt</span><b>'+Math.round(mp/np*100)+' %</b></div><div class="bar"><i style="width:'+(mp/np*100)+'%;background:var(--good)"></i></div></section>'+
   '<section class="card"><h2>Bußgeldsünder '+S.settings.saison+'</h2>'+(rk.length?'':'<div class="note">Noch keine Strafen in dieser Saison.</div>')+rk.map(function(r){return '<div class="rank"><span>'+esc(r[0])+'</span><div class="bar"><i style="width:'+(r[1]/mx*100)+'%"></i></div><b>'+eur(r[1])+'</b></div>'}).join('')+'</section>'+
   '<section><div class="mh"><span>Zuletzt gebucht</span><button type="button" class="lnk" data-act="tab" data-v="kasse">Alle</button></div><div class="list">'+last.map(bookRow).join('')+'</div></section>'+
-  backupCard();
+  backupHint();
 }
 
 function daysSince(d){return Math.round((new Date(TODAY+'T00:00:00')-new Date(d+'T00:00:00'))/864e5)}
+function backupHint(){
+  var lb=S.meta.lastBackup;if(lb&&daysSince(lb)<=14)return '';
+  return '<button class="card row" data-act="settings"><div class="main"><div class="t">'+(lb?'Sicherung ist '+daysSince(lb)+' Tage alt':'Noch keine Sicherung')+'</div><div class="s">Jetzt in den Einstellungen sichern</div></div><i class="chev">'+ICON.chev+'</i></button>';
+}
 function backupCard(){
   var lb=S.meta.lastBackup,old=!lb||daysSince(lb)>14;
-  return '<section class="card"'+(old?' style="border-color:var(--warn)"':'')+'><h2>Datensicherung</h2><div style="margin-bottom:6px">'+(lb?'Letzte Sicherung: '+fdate(lb)+(daysSince(lb)>0?' (vor '+daysSince(lb)+' Tagen)':' (heute)'):'<b class="warnc">Noch keine Sicherung gemacht.</b>')+'</div><div class="note" style="margin-bottom:10px">Alle Daten liegen nur auf diesem Gerät. Leg die Sicherung über „Teilen" in Notizen oder per Mail ab. Belegfotos sind nicht enthalten.</div><div class="acts wrap"><button class="btn small" data-act="shareBackup">Sicherung teilen</button><button class="btn ghost small" id="cpBk" data-act="backup">Kopieren</button><button class="btn ghost small" data-act="restore">Einlesen</button></div></section>';
+  return '<section class="card"'+(old?' style="border-color:var(--warn)"':'')+'><div style="margin-bottom:6px;font-weight:600">'+(lb?'Letzte Sicherung: '+fdate(lb)+(daysSince(lb)>0?' (vor '+daysSince(lb)+' Tagen)':' (heute)'):'<b class="warnc">Noch keine Sicherung gemacht.</b>')+'</div><div class="note" style="margin-bottom:10px">Alle Daten liegen nur auf diesem Gerät. Leg die Sicherung über „Teilen" in Notizen oder per Mail ab. Belegfotos sind nicht enthalten.</div><div class="acts wrap"><button class="btn small" data-act="shareBackup">Sicherung teilen</button><button class="btn ghost small" id="cpBk" data-act="backup">Kopieren</button><button class="btn ghost small" data-act="restore">Einlesen</button></div></section>';
 }
+var CATIC={'Beitrag':'beit','Königsgeld':'crown','Strafe':'strafen','Spende':'heart','Zinsen':'pct','Sonstige Einnahme':'inn','Neuanschaffung':'ausg','Residenz':'haus','Vogelschuss':'target','Barauszahlung':'cash','Sonstige Ausgabe':'outt'};
 function bookRow(b){
   var s=sign(b.type);
-  return '<button class="row hi" data-act="editBook" data-id="'+b.id+'"><i class="ic'+(s>0?' in':'')+'">'+(s>0?ICON.inn:ICON.outt)+'</i><div class="main"><div class="t">'+esc(b.text||b.type)+(b.beleg?CLIP:'')+'</div><div class="s">'+esc(b.type)+(b.person?' · '+esc(b.person):'')+(b.auto?' · automatisch':'')+'</div></div><div class="end"><div class="amt '+(s>0?'pos':'neg')+'">'+(s>0?'+':'−')+' '+eur(b.amount)+'</div><div class="d">'+fshort(b.date)+'</div></div></button>';
+  return '<button class="row hi" data-act="editBook" data-id="'+b.id+'"><i class="ic'+(s>0?' in':'')+'">'+ICON[CATIC[b.type]||(s>0?'inn':'outt')]+'</i><div class="main"><div class="t">'+esc(b.text||b.type)+(b.beleg?CLIP:'')+'</div><div class="s">'+esc(b.type)+(b.person?' · '+esc(b.person):'')+(b.auto?' · automatisch':'')+'</div></div><div class="end"><div class="amt '+(s>0?'pos':'neg')+'">'+(s>0?'+':'−')+' '+eur(b.amount)+'</div><div class="d">'+fshort(b.date)+'</div></div></button>';
 }
 
 function vKasse(){
@@ -671,11 +713,12 @@ function vZug(){
 /* ---------- Rendern ---------- */
 function render(){
   var v=$('#view');
-  v.innerHTML=ui.tab==='home'?vHome():ui.tab==='kasse'?vKasse():ui.tab==='strafen'?vStrafen():vZug();
+  var sp=ui.page==='settings';document.body.classList.toggle('subpage',sp);$('#back').hidden=!sp;document.querySelector('[data-act=settings]').hidden=sp;
+  v.innerHTML=sp?vSettings():ui.tab==='home'?vHome():ui.tab==='kasse'?vKasse():ui.tab==='strafen'?vStrafen():vZug();
   var nb=TABS.map(function(t){return '<button data-act="tab" data-v="'+t[0]+'"'+(ui.tab===t[0]?' aria-current="page"':'')+'>'+ICON[t[0]]+'<span>'+t[1]+'</span></button>'});
   nb.splice(2,0,'<button class="navplus" data-act="plus" aria-label="Eintrag hinzufügen">'+ICON.plus+'</button>');
   $('#nav').innerHTML=nb.join('');
-  var ttl={home:'Zugkasse',kasse:'Kasse',strafen:'Strafenbuch',inv:'Zug'};$('#ttl').textContent=ttl[ui.tab];
+  var ttl={home:'Zugkasse',kasse:'Kasse',strafen:'Strafenbuch',inv:'Zug'};$('#ttl').textContent=sp?'Einstellungen':ttl[ui.tab];
   save();
 }
 
@@ -699,7 +742,7 @@ function openSheet(title,body,submit,del,okLabel){
   var first=$('#sheet input:not([type=file]),#sheet select,#sheet textarea');if(first&&!/ios|iphone|ipad/i.test(navigator.userAgent))first.focus();
 }
 function closeSheet(){$('#sheet').classList.remove('on');$('#scrim').classList.remove('on');onSubmit=null;delFn=null;pend=null}
-function vals(){var o={},f=$('#frm');Array.prototype.forEach.call(f.elements,function(e){if(!e.name)return;o[e.name]=e.type==='checkbox'?e.checked:e.value});return o}
+function vals(){var o={},f=$('#sheet #frm');Array.prototype.forEach.call(f.elements,function(e){if(!e.name)return;o[e.name]=e.type==='checkbox'?e.checked:e.value});return o}
 
 function formBook(b){
   var isNew=!b;b=b||{date:TODAY,type:'Sonstige Ausgabe',amount:'',person:'',text:''};
@@ -843,18 +886,24 @@ function formRule(r){
       ui.autoNew+=applyRecurring();return true},
     isNew?null:function(){S.rules=S.rules.filter(function(x){return x.id!==r.id})},isNew?'Anlegen':'Speichern');
 }
-function formSettings(){
+function vSettings(){
   var s=S.settings,ml=allMonths();
-  openSheet('Einstellungen',
-    '<div class="acts" style="margin:0 0 12px"><button type="button" class="btn ghost" data-act="members">Mitglieder und Beiträge verwalten</button></div>'+
-    '<div class="note" style="margin-bottom:12px">Name, IBAN und PayPal stehen in Erinnerungen und im Bezahl-QR-Code. Alles bleibt auf diesem Gerät.</div>'+
-    fld('Empfänger (Name auf dem Konto)','name','text',s.name)+fld('IBAN','iban','text',ibanFmt(s.iban))+fld('BIC (kann leer bleiben)','bic','text',s.bic)+fld('PayPal.me-Name (kann leer bleiben)','paypal','text',s.paypal)+
-    fld('Aktuelle Saison der Strafen (z. B. 26/27)','saison','text',s.saison)+fld('Beitrag Aktive pro Monat in €','rateAktiv','number',String(s.rateAktiv).replace('.',','))+fld('Beitrag Passive pro Monat in €','ratePassiv','number',String(s.ratePassiv).replace('.',','))+fld('Beiträge sind fällig ab','start','select',mlong(s.start),ml.map(mlong).reverse()),
-    function(v){
-      var ib=ibanClean(v.iban);
-      if(ib&&!ibanOk(ib)){var f=$('#f_iban');f.style.borderColor='var(--bad)';f.focus();var l=f.previousElementSibling;l.textContent='IBAN (stimmt nicht, bitte prüfen)';l.style.color='var(--bad)';return false}
-      var st=ml.find(function(m){return mlong(m)===v.start})||s.start;
-      S.settings=Object.assign({},s,{name:v.name.trim(),iban:ib,bic:v.bic.trim().toUpperCase(),paypal:v.paypal.trim(),start:st,saison:v.saison.trim()||s.saison,rateAktiv:num(v.rateAktiv)||s.rateAktiv,ratePassiv:num(v.ratePassiv)||s.ratePassiv});return true});
+  return '<div class="set" id="sform">'+
+  '<section><div class="mh"><span>Zug</span></div><div class="list"><button type="button" class="row hi" data-act="members"><i class="ic">'+ICON.inv+'</i><div class="main"><div class="t">Mitglieder und Beiträge</div><div class="s">Status, Beitrag und Königsgeld je Mitglied</div></div><i class="chev">'+ICON.chev+'</i></button></div></section>'+
+  '<section><div class="mh"><span>Zahlungsdaten</span></div><div class="card">'+fld('Empfänger (Name auf dem Konto)','name','text',s.name)+fld('IBAN','iban','text',ibanFmt(s.iban))+fld('BIC (kann leer bleiben)','bic','text',s.bic)+fld('PayPal.me-Name (kann leer bleiben)','paypal','text',s.paypal)+'<div class="note">Erscheint in Erinnerungen und im Bezahl-QR-Code. Alles bleibt auf diesem Gerät.</div></div></section>'+
+  '<section><div class="mh"><span>Beiträge und Strafen</span></div><div class="card">'+fld('Aktuelle Saison der Strafen (z. B. 26/27)','saison','text',s.saison)+fld('Beitrag Aktive pro Monat in €','rateAktiv','number',String(s.rateAktiv).replace('.',','))+fld('Beitrag Passive pro Monat in €','ratePassiv','number',String(s.ratePassiv).replace('.',','))+fld('Beiträge sind fällig ab','start','select',mlong(s.start),ml.map(mlong).reverse())+'</div></section>'+
+  '<button type="button" class="btn wide" data-act="saveSettings">Einstellungen speichern</button>'+
+  '<section><div class="mh"><span>Datensicherung</span></div>'+backupCard()+'</section>'+
+  '</div>';
+}
+function saveSettings(){
+  var s=S.settings,ml=allMonths(),v={};
+  Array.prototype.forEach.call(document.querySelectorAll('#sform input,#sform select'),function(e){v[e.name]=e.value});
+  var ib=ibanClean(v.iban);
+  if(ib&&!ibanOk(ib)){var f=$('#f_iban');f.style.borderColor='var(--bad)';f.focus();var l=f.previousElementSibling;l.textContent='IBAN (stimmt nicht, bitte prüfen)';l.style.color='var(--bad)';return}
+  var st=ml.find(function(m){return mlong(m)===v.start})||s.start;
+  S.settings=Object.assign({},s,{name:v.name.trim(),iban:ib,bic:v.bic.trim().toUpperCase(),paypal:v.paypal.trim(),start:st,saison:v.saison.trim()||s.saison,rateAktiv:num(v.rateAktiv)||s.rateAktiv,ratePassiv:num(v.ratePassiv)||s.ratePassiv});
+  ui.page='';render();window.scrollTo(0,0);toast('Einstellungen gespeichert');
 }
 var afterClose=null;
 function formMembers(){
@@ -936,7 +985,7 @@ document.addEventListener('click',function(e){
   var a=t.dataset.act,id=+t.dataset.id,v=t.dataset.v,p=t.dataset.p;
   var find=function(arr){return arr.find(function(x){return x.id===id})};
   switch(a){
-    case 'tab':ui.tab=v;ui.q='';render();window.scrollTo(0,0);break;
+    case 'tab':ui.page='';ui.tab=v;ui.q='';render();window.scrollTo(0,0);break;
     case 'kseg':ui.kasse=v;render();break;
     case 'sseg':ui.strafen=v;render();break;
     case 'zseg':ui.zug=v;ui.q='';render();break;
@@ -945,7 +994,9 @@ document.addEventListener('click',function(e){
     case 'filter':ui.filter=v;render();break;
     case 'goOpen':ui.tab='kasse';ui.kasse='offen';render();window.scrollTo(0,0);break;
     case 'goReg':ui.tab='kasse';ui.kasse='reg';ui.autoNew=0;render();window.scrollTo(0,0);break;
-    case 'settings':formSettings();break;
+    case 'settings':ui.page='settings';render();window.scrollTo(0,0);break;
+    case 'back':ui.page='';render();window.scrollTo(0,0);break;
+    case 'saveSettings':saveSettings();break;
     case 'close':closeSheet();var af0=afterClose;afterClose=null;if(af0)af0();break;
     case 'members':formMembers();break;
     case 'editMember':formMember(p);break;
