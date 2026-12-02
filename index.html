@@ -506,6 +506,24 @@ section>.search{margin-bottom:12px}
 .hsplit>div{flex:1}
 .hsplit span{display:block;font-size:12px;line-height:16px;color:#cfe0d5}
 .hsplit b{display:block;font-size:16px;line-height:24px;font-weight:700;color:#fff;margin-top:2px}
+
+/* Mitglieder */
+.avatar{width:44px;height:44px;border-radius:50%;background-size:cover;background-position:center;font-size:16px;overflow:hidden}
+.avatar.has{background-color:var(--sage)}
+.avatar.xl{width:96px;height:96px;font-size:36px;border-radius:50%}
+.mh .cnt{font-size:13px;font-weight:600;color:var(--muted)}
+.prof{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 0 20px}
+.prof h2{margin:16px 0 0;font:700 24px/32px var(--body);color:var(--ink)}
+.prof .pst{margin-top:4px;font-size:13px;line-height:16px;font-weight:600;color:var(--gold);text-transform:capitalize}
+.row.fact{cursor:default}
+.row.fact .t{font-size:15px}
+.row.fact .muted{color:var(--muted);font-weight:500}
+.pstat{margin-top:20px}
+.phbox{display:flex;flex-direction:column;align-items:center;gap:12px;padding:4px 0 20px}
+.phbox .phacts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two .f{min-width:0}
+.two input[type=date]{min-width:0;width:100%}
 </style>
 </head>
 <body>
@@ -548,7 +566,7 @@ if(!S||!S.bookings)S=seed();
 function ensure(){
   S.rules=S.rules||[];S.mprops=S.mprops||{};S.meta=S.meta||{lastBackup:''};S.invoices=S.invoices||[];
   S.settings=Object.assign({name:'',iban:'',bic:'',paypal:'',start:'2026-09',rateAktiv:17.5,ratePassiv:7.5,saison:'26/27'},S.settings||{});
-  S.members.forEach(function(p){S.mprops[p]=Object.assign({status:'aktiv',beitrag:5,koenig:2.5,aktiv:true},S.mprops[p]||{})});
+  S.members.forEach(function(p){S.mprops[p]=Object.assign({status:'aktiv',beitrag:5,koenig:2.5,aktiv:true,birth:'',joined:'',photo:false},S.mprops[p]||{})});
   S.fines.forEach(function(f){if(f.saison==null)f.saison='';if(f.date==null)f.date='';if(f.par==null)f.par='';if(f.natural==null)f.natural=''});
   S.members.forEach(function(p){var m=S.mprops[p];if(m.aktiv===false&&m.status!=='ausgetreten')m.status='ausgetreten';if(STATI.indexOf(m.status)<0)m.status='aktiv';m.aktiv=m.status!=='ausgetreten'});
   if(!S.meta.v||S.meta.v<2){S.members.forEach(function(p){var m=S.mprops[p];if(m.beitrag===5||m.beitrag===7.5)m.beitrag=m.status==='aktiv'?S.settings.rateAktiv:S.settings.ratePassiv});S.meta.v=2}
@@ -814,7 +832,7 @@ function backupHint(){
 }
 function backupCard(){
   var lb=S.meta.lastBackup,old=!lb||daysSince(lb)>14;
-  return '<section class="card"'+(old?' style="border-color:var(--warn)"':'')+'><div style="margin-bottom:6px;font-weight:600">'+(lb?'Letzte Sicherung: '+fdate(lb)+(daysSince(lb)>0?' (vor '+daysSince(lb)+' Tagen)':' (heute)'):'<b class="warnc">Noch keine Sicherung gemacht.</b>')+'</div><div class="note" style="margin-bottom:10px">Alle Daten liegen nur auf diesem Gerät. Leg die Sicherung über „Teilen" in Notizen oder per Mail ab. Belegfotos sind nicht enthalten.</div><div class="acts wrap"><button class="btn small" data-act="shareBackup">Sicherung teilen</button><button class="btn ghost small" id="cpBk" data-act="backup">Kopieren</button><button class="btn ghost small" data-act="restore">Einlesen</button></div></section>';
+  return '<section class="card"'+(old?' style="border-color:var(--warn)"':'')+'><div style="margin-bottom:6px;font-weight:600">'+(lb?'Letzte Sicherung: '+fdate(lb)+(daysSince(lb)>0?' (vor '+daysSince(lb)+' Tagen)':' (heute)'):'<b class="warnc">Noch keine Sicherung gemacht.</b>')+'</div><div class="note" style="margin-bottom:10px">Alle Daten liegen nur auf diesem Gerät. Leg die Sicherung über „Teilen" in Notizen oder per Mail ab. Belege und Profilbilder sind nicht enthalten.</div><div class="acts wrap"><button class="btn small" data-act="shareBackup">Sicherung teilen</button><button class="btn ghost small" id="cpBk" data-act="backup">Kopieren</button><button class="btn ghost small" data-act="restore">Einlesen</button></div></section>';
 }
 var CATIC={'Beitrag':'beit','Königsgeld':'crown','Strafe':'strafen','Spende':'heart','Zinsen':'pct','Sonstige Einnahme':'inn','Neuanschaffung':'ausg','Residenz':'haus','Vogelschuss':'target','Barauszahlung':'cash','Sonstige Ausgabe':'outt'};
 function bookRow(b){
@@ -1006,14 +1024,45 @@ function vDashK(){
   sect('Beitragsmoral',rings+'<div class="note cap">Anteil der zahlenden Mitglieder je Monat, in Prozent</div>')+
   '</div>';
 }
+
+/* ---------- Mitglieder: Profilbilder, Geburtstag, Beitritt ---------- */
+var MON=['Jan.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sep.','Okt.','Nov.','Dez.'],MONL=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+function avatar(p,cls){var m=S.mprops[p]||{};return '<div class="avatar '+(cls||'')+'" data-ph="'+(m.photo?esc(p):'')+'">'+esc(p.charAt(0).toUpperCase())+'</div>'}
+function hydrateAvatars(){Array.prototype.forEach.call(document.querySelectorAll('[data-ph]'),function(el){var p=el.getAttribute('data-ph');if(!p)return;bGet('m:'+p).then(function(src){if(src){el.style.backgroundImage='url('+src+')';el.classList.add('has');el.textContent=''}})})}
+function bday(b){if(!b)return null;var t=new Date(TODAY+'T00:00:00'),y=t.getFullYear(),m=+b.slice(5,7)-1,d=+b.slice(8,10),n=new Date(y,m,d);if(n<t)n=new Date(y+1,m,d);
+  return {days:Math.round((n-t)/864e5),turns:n.getFullYear()-(+b.slice(0,4)),label:d+'. '+MON[m]}}
+function ageNow(b){if(!b)return null;var t=new Date(TODAY+'T00:00:00'),a=t.getFullYear()-(+b.slice(0,4));if(t<new Date(t.getFullYear(),+b.slice(5,7)-1,+b.slice(8,10)))a--;return a}
+function dlong(d){return d?(+d.slice(8,10))+'. '+MONL[+d.slice(5,7)-1]+' '+d.slice(0,4):''}
+function inDays(n){return n===0?'Heute':n===1?'Morgen':'in '+n+' Tagen'}
+function yearsSince(d){if(!d)return null;var t=new Date(TODAY+'T00:00:00'),a=t.getFullYear()-(+d.slice(0,4));if(t<new Date(t.getFullYear(),+d.slice(5,7)-1,+d.slice(8,10)))a--;return Math.max(0,a)}
+function squareShrink(im,size){var c=document.createElement('canvas'),k=Math.min(im.width,im.height);c.width=c.height=size;c.getContext('2d').drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,size,size);return c.toDataURL('image/jpeg',0.8)}
+function memberSub(m){return m.joined?'Dabei seit '+m.joined.slice(0,4):m.status}
+function memberRow(p,act){var m=S.mprops[p],b=bday(m.birth);
+  return '<button class="row hi" data-act="'+(act||'profileM')+'" data-p="'+esc(p)+'">'+avatar(p)+'<div class="main"><div class="t">'+esc(p)+'</div><div class="s">'+esc(memberSub(m))+'</div></div>'+(b?'<div class="end"><div class="d">'+b.label+'</div></div>':'')+'<i class="chev">'+ICON.chev+'</i></button>'}
+function fact(label,val,sub,cls){return '<div class="row fact"><div class="main"><div class="s">'+label+'</div><div class="t">'+val+'</div>'+(sub?'<div class="s">'+sub+'</div>':'')+'</div>'+(cls?'<div class="end"><div class="amt '+cls+'"></div></div>':'')+'</div>'}
+function profileM(p){
+  var m=S.mprops[p];if(!m)return;var b=bday(m.birth),o=openOf(p),sa=S.settings.saison,fs=S.fines.filter(function(f){return f.person===p&&f.saison===sa&&!f.verjaehrt}).reduce(function(a,f){return a+f.betrag},0),yj=yearsSince(m.joined),ag=ageNow(m.birth);
+  var facts=[];
+  facts.push(fact('Geburtstag',m.birth?dlong(m.birth):'<span class="muted">nicht eingetragen</span>',m.birth?ag+' Jahre · '+(b.days===0?'heute ist es so weit':'wird '+b.turns+' '+inDays(b.days).replace('in ','in '))+'':''));
+  facts.push(fact('Im Zug seit',m.joined?dlong(m.joined):'<span class="muted">nicht eingetragen</span>',m.joined?(yj>0?yj+(yj===1?' Jahr':' Jahre'):'weniger als ein Jahr'):''));
+  facts.push(fact('Beitrag pro Monat',eur(m.beitrag),'+ '+eur(m.koenig)+' Königsgeld'));
+  var bits='<div class="list">'+facts.join('')+'</div>'+
+    '<div class="stat3 pstat"><div><span>Offen</span><b class="'+(o.total>0?'neg':'')+'">'+eur(o.total)+'</b></div><div><span>Strafen '+esc(sa)+'</span><b>'+eur(fs)+'</b></div><div><span>Beitrag</span><b>'+(o.months.length?o.months.length+' Mon. offen':'bezahlt')+'</b></div></div>';
+  openSheet('Mitglied',
+    '<div class="prof">'+avatar(p,'xl')+'<h2>'+esc(p)+'</h2><div class="pst">'+esc(m.status)+'</div></div>'+bits+'<div class="acts" style="margin-top:20px"><button type="button" class="btn wide" data-act="editMemberP" data-p="'+esc(p)+'">Bearbeiten</button></div>',null,null,null,true);
+  hydrateAvatars();
+}
 function vZug(){
   var seg='<div class="seg" role="group" aria-label="Zugbereich">'+[['mem','Mitglieder'],['inv','Inventar']].map(function(x){return '<button data-act="zseg" data-v="'+x[0]+'" aria-pressed="'+(ui.zug===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>';
   if(ui.zug==='mem'){
     var cnt=function(st){return S.members.filter(function(p){return S.mprops[p].status===st}).length};
-    var ord=STATI.slice(),mem=S.members.slice().sort(function(a,b){var x=ord.indexOf(S.mprops[a].status),y=ord.indexOf(S.mprops[b].status);return x-y||S.members.indexOf(a)-S.members.indexOf(b)});
-    return seg+'<div class="stats"><div><b>'+cnt('aktiv')+'</b><span>Aktiv</span></div><div><b>'+cnt('passiv')+'</b><span>Passiv</span></div><div><b>'+(cnt('ruhend')+cnt('Ehrenmitglied'))+'</b><span>Ruhend/Ehren</span></div><div><b>'+eur(S.settings.rateAktiv)+'</b><span>Beitrag Aktiv</span></div></div>'+
-    '<div class="list">'+(mem.map(function(p){var m=S.mprops[p];
-      return '<button class="row hi" data-act="editMemberZ" data-p="'+esc(p)+'"><div class="avatar">'+esc(p.charAt(0))+'</div><div class="main"><div class="t">'+esc(p)+'</div><div class="s">'+esc(m.status)+'</div></div><i class="chev">'+ICON.chev+'</i></button>'}).join('')||'<div class="empty">Noch keine Mitglieder. Mit dem Plus-Knopf legst du eines an.</div>')+'</div>';
+    var up=S.members.filter(function(p){return S.mprops[p].status!=='ausgetreten'&&S.mprops[p].birth}).map(function(p){return [p,bday(S.mprops[p].birth)]}).sort(function(x,y){return x[1].days-y[1].days}).slice(0,3);
+    var groups=[['aktiv','Aktiv'],['passiv','Passiv'],['ruhend','Ruhend'],['Ehrenmitglied','Ehrenmitglieder'],['ausgetreten','Ausgetreten']];
+    var gh=groups.map(function(g){var l=S.members.filter(function(p){return S.mprops[p].status===g[0]});if(!l.length)return '';
+      return '<section><div class="mh"><span>'+g[1]+'</span><span class="cnt">'+l.length+'</span></div><div class="list">'+l.map(function(p){return memberRow(p)}).join('')+'</div></section>'}).join('');
+    return seg+stat3([['Aktiv',cnt('aktiv')],['Passiv',cnt('passiv')],['Ruhend/Ehren',cnt('ruhend')+cnt('Ehrenmitglied')]])+
+    (up.length?'<section><div class="mh"><span>Nächste Geburtstage</span></div><div class="list">'+up.map(function(x){var p=x[0],d=x[1];return '<button class="row hi" data-act="profileM" data-p="'+esc(p)+'">'+avatar(p)+'<div class="main"><div class="t">'+esc(p)+'</div><div class="s">wird '+d.turns+' · '+d.label+'</div></div><div class="end"><div class="amt'+(d.days<=7?' pos':'')+'" style="font-size:14px">'+inDays(d.days)+'</div></div></button>'}).join('')+'</div></section>':'')+
+    (gh||'<div class="empty">Noch keine Mitglieder. Mit dem Plus-Knopf legst du eines an.</div>');
   }
   var q=ui.q.toLowerCase();
   var list=S.inventory.filter(function(i){return !q||(i.name+' '+i.ort+' '+i.stifter).toLowerCase().indexOf(q)>-1});
@@ -1032,7 +1081,7 @@ function render(){
   nb.splice(2,0,'<button class="navplus" data-act="plus" aria-label="Eintrag hinzufügen">'+ICON.plus+'</button>');
   $('#nav').innerHTML=nb.join('');
   var ttl={home:'Zugkasse',kasse:'Kasse',strafen:'Strafenbuch',inv:'Zug'};$('#ttl').textContent=sp==='settings'?'Einstellungen':sp==='dashK'?'Finanzen':sp==='dashS'?'Strafen-Statistik':ttl[ui.tab];
-  save();
+  hydrateAvatars();save();
 }
 
 /* ---------- Formulare ---------- */
@@ -1291,14 +1340,28 @@ function renameAll(o,n){
   S.mprops[n]=S.mprops[o];delete S.mprops[o];S.members=S.members.map(function(x){return x===o?n:x});
 }
 function formMember(p,fromTab){
-  var isNew=!p,m=isNew?{status:'aktiv',beitrag:S.settings.rateAktiv,koenig:2.5,aktiv:true}:S.mprops[p];
-  openSheet(isNew?'Neues Mitglied':'Mitglied ändern',
-    fld('Name','name','text',p||'')+fld('Status','status','select',m.status,STATI)+fld('Beitrag pro Monat in €','beitrag','number',String(m.beitrag).replace('.',','))+fld('Königsgeld pro Monat in €','koenig','number',String(m.koenig).replace('.',','))+'<div class="note" id="stNote" style="margin-top:-4px">Beim Wechsel des Status werden die Beiträge passend vorbelegt. Du kannst sie danach ändern.</div>',
+  var isNew=!p,m=isNew?{status:'aktiv',beitrag:S.settings.rateAktiv,koenig:2.5,aktiv:true,birth:'',joined:'',photo:false}:S.mprops[p],mph=null,back=p,mv=null;
+  var phb='<div class="phbox"><div class="avatar xl'+'" id="phAv" data-ph="'+(m.photo&&!isNew?esc(p):'')+'">'+esc((p||'?').charAt(0).toUpperCase())+'</div><div class="phacts"><button type="button" class="btn ghost small" id="pickPh">Foto aufnehmen oder wählen</button><button type="button" class="btn ghost small" id="rmPh" style="display:none">Entfernen</button></div><input type="file" id="f_phfile" accept="image/*" style="display:none"></div>';
+  openSheet(isNew?'Neues Mitglied':'Mitglied bearbeiten',
+    phb+fld('Name','name','text',p||'')+fld('Status','status','select',m.status,STATI)+
+    '<div class="two">'+fld('Geburtstag','birth','date',m.birth||'')+fld('Im Zug seit','joined','date',m.joined||'')+'</div>'+
+    '<div class="two">'+fld('Beitrag pro Monat in €','beitrag','number',String(m.beitrag).replace('.',','))+fld('Königsgeld pro Monat in €','koenig','number',String(m.koenig).replace('.',','))+'</div><div class="note" id="stNote" style="margin-top:-4px">Beim Wechsel des Status werden die Beiträge passend vorbelegt. Du kannst sie danach ändern.</div>',
     function(v){var n=v.name.trim();if(!n||(n!==p&&S.members.indexOf(n)>-1)){var f=$('#f_name');f.style.borderColor='var(--bad)';f.focus();return false}
+      var old=isNew?{}:S.mprops[p],ph=!!old.photo;
       if(isNew){S.members.push(n);}else if(n!==p){renameAll(p,n)}
-      S.mprops[n]={status:v.status,beitrag:num(v.beitrag),koenig:num(v.koenig),aktiv:v.status!=='ausgetreten'};return true},null,isNew?'Anlegen':'Speichern');
-  afterClose=fromTab?null:formMembers;
+      if(mph==='REMOVE'){bDel('m:'+n);if(n!==p)bDel('m:'+p);ph=false}
+      else if(mph){bPut('m:'+n,mph);if(n!==p&&!isNew)bDel('m:'+p);ph=true}
+      else if(ph&&n!==p){mv=bGet('m:'+p).then(function(src){if(src)return bPut('m:'+n,src).then(function(){return bDel('m:'+p)})}).then(hydrateAvatars)}
+      S.mprops[n]={status:v.status,beitrag:num(v.beitrag),koenig:num(v.koenig),aktiv:v.status!=='ausgetreten',birth:v.birth||'',joined:v.joined||'',photo:ph};back=n;return true},null,isNew?'Anlegen':'Speichern');
+  afterClose=fromTab==='profile'?function(){Promise.resolve(mv).then(function(){if(S.mprops[back])profileM(back)})}:fromTab?null:formMembers;
   var st=$('#f_status');st.addEventListener('change',function(){var a=st.value==='aktiv',pa=st.value==='passiv',pay=a||pa;$('#f_beitrag').value=String(a?S.settings.rateAktiv:pa?S.settings.ratePassiv:0).replace('.',',');$('#f_koenig').value=pay?'2,5':'0'});
+  var av=$('#phAv'),fi=$('#f_phfile'),rm=$('#rmPh'),pk=$('#pickPh'),nm=$('#f_name');
+  function showPh(src){if(src){av.style.backgroundImage='url('+src+')';av.classList.add('has');av.textContent=''}else{av.style.backgroundImage='';av.classList.remove('has');av.textContent=(nm.value.trim()||'?').charAt(0).toUpperCase()}rm.style.display=src?'':'none';pk.textContent=src?'Foto ändern':'Foto aufnehmen oder wählen'}
+  if(m.photo&&!isNew){bGet('m:'+p).then(function(src){if(src&&mph===null){showPh(src)}})}
+  pk.onclick=function(){fi.click()};
+  rm.onclick=function(){mph='REMOVE';showPh(null)};
+  fi.onchange=function(){var f=fi.files&&fi.files[0];if(!f)return;loadImg(f).then(function(im){mph=squareShrink(im,360);showPh(mph)}).catch(function(){toast('Das Bild konnte nicht gelesen werden')});fi.value=''};
+  nm.addEventListener('input',function(){if(!av.classList.contains('has'))av.textContent=(nm.value.trim()||'?').charAt(0).toUpperCase()});
 }
 function quickMenu(){
   var T=[['aus','Ausgabe','outt','Geld ausgegeben'],['ein','Einnahme','inn','Geld erhalten'],['beit','Beitrag','beit','Monat bezahlt'],['fine','Strafe','strafen','Verhängen'],['invoice','Offener Betrag','send','Rechnung, Forderung'],['rule','Regelmäßig','repeat','Dauerbuchung'],['item','Gegenstand','box','Ins Inventar'],['member','Mitglied','inv','Neu anlegen']];
@@ -1360,6 +1423,8 @@ document.addEventListener('click',function(e){
     case 'zseg':ui.zug=v;ui.q='';render();break;
     case 'plus':plusAction();break;
     case 'editMemberZ':formMember(p,true);break;
+    case 'profileM':profileM(p);break;
+    case 'editMemberP':formMember(p,'profile');break;
     case 'filter':ui.filter=v;render();break;
     case 'goOpen':ui.tab='kasse';ui.kasse='offen';render();window.scrollTo(0,0);break;
     case 'goReg':ui.tab='kasse';ui.kasse='reg';ui.autoNew=0;render();window.scrollTo(0,0);break;
