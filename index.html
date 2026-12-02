@@ -494,6 +494,13 @@ section>.search{margin-bottom:12px}
 .card.hero2{color:#fff}
 .card.hero2 .sub{color:#cfe0d5}
 .stat3 b{font-size:16px}
+
+.sh-head .hbtn{border:0;border-radius:50%;background:var(--surface);color:var(--ink);margin-left:0;flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.sh-head .hbtn.armed{border-radius:22px;width:auto}
+.sh-head #delBtn{margin-left:auto}
+.mx td:first-child{max-width:104px;font-size:14px;padding-left:8px}
+.mx td:not(:first-child) .cell,.mx td button{transform:none}
+.mx td:first-child{max-width:92px;font-size:13px;padding-left:6px}
 </style>
 </head>
 <body>
@@ -785,7 +792,7 @@ function vHome(){
   var rk=finesBy(S.settings.saison).slice(0,3),mx=rk.length?rk[0][1]:1;
   var last=S.bookings.slice().sort(function(a,b){return b.date<a.date?-1:b.date>a.date?1:b.id-a.id}).slice(0,4);
   return ''+
-  '<section class="card hero"><div class="sub">Kassenstand</div><div class="big '+(bal<0?'neg':'')+'">'+eur(bal)+'</div>'+areaChart(balSeries(12),300,64)+'</section>'+
+  '<section class="card hero"><div class="sub">Kassenstand</div><div class="big '+(bal<0?'neg':'')+'">'+eur(bal)+'</div></section>'+
   (ui.autoNew>0?'<div class="list"><button class="row" data-act="goReg"><div class="main"><div class="t">'+ui.autoNew+(ui.autoNew===1?' Buchung':' Buchungen')+' automatisch angelegt</div><div class="s">Aus euren regelmäßigen Regeln</div></div><i class="chev">'+ICON.chev+'</i></button></div>':'')+
   '<div class="qa"><button data-act="q" data-v="beit"><i>'+ICON.beit+'</i>Beitrag</button><button data-act="q" data-v="aus"><i>'+ICON.ausg+'</i>Ausgabe</button><button data-act="q" data-v="fine"><i>'+ICON.strafen+'</i>Strafe</button><button data-act="remindAll"><i>'+ICON.send+'</i>Erinnern</button></div>'+
   '<div class="stat2"><div><span>Einnahmen '+TODAY.slice(0,4)+'</span><b class="pos">+ '+eur(yearSum(1))+'</b></div><div><span>Ausgaben '+TODAY.slice(0,4)+'</span><b class="neg">− '+eur(yearSum(-1))+'</b></div></div>'+
@@ -823,7 +830,7 @@ function bookList(){
   return out||'<div class="empty">'+(q?'Nichts gefunden.':'Keine Buchungen.')+'</div>';
 }
 function vKasse(){
-  var seg='<div class="seg" role="group" aria-label="Kassenbereich">'+[['buch','Buchungen'],['beit','Beiträge'],['offen','Offen'],['reg','Regelmäßig']].map(function(x){return '<button data-act="kseg" data-v="'+x[0]+'" aria-pressed="'+(ui.kasse===x[0])+'">'+x[1]+(x[0]==='offen'?' ('+openCount()+')':'')+'</button>'}).join('')+'</div>';
+  var seg='<div class="seg" role="group" aria-label="Kassenbereich">'+[['buch','Buchungen'],['beit','Beiträge'],['offen','Offen'],['reg','Regeln']].map(function(x){return '<button data-act="kseg" data-v="'+x[0]+'" aria-pressed="'+(ui.kasse===x[0])+'">'+x[1]+(x[0]==='offen'?' ('+openCount()+')':'')+'</button>'}).join('')+'</div>';
   if(ui.kasse==='beit')return seg+vBeitrag();
   if(ui.kasse==='offen')return seg+vOffen();
   if(ui.kasse==='reg')return seg+vReg();
@@ -941,7 +948,7 @@ function vStrafen(){
   if(ui.strafen==='kat')return seg+vKat();
   var sa=S.settings.saison,zs=zugschnulli(),rk=finesBy(sa);
   return seg+
-  '<section><div class="mh"><span>Zugschnulli '+esc(sa)+'</span></div>'+(rk.length?podium(rk)+'<div class="note cap">Einfache Strafsumme (§ 53)'+(zs.names.length>1?' · Gleichstand: Los oder Trink-Entscheid':'')+'</div>':'<div class="note">Noch keine Strafen in der Saison '+esc(sa)+'.</div>')+'</section>'+
+  (rk.length?'<section><div class="mh"><span>Zugschnulli '+esc(sa)+'</span></div>'+podium(rk)+'<div class="note cap">Einfache Strafsumme (§ 53)'+(zs.names.length>1?' · Gleichstand: Los oder Trink-Entscheid':'')+'</div>':'<section><div class="note">Zugschnulli '+esc(sa)+': noch keine Strafen in dieser Saison.</div>')+'</section>'+
   '<section><div class="mh"><span>Alle Strafen</span></div>'+searchBox('fq','Strafen suchen: Name, Delikt, § …',ui.fq)+
   '<div class="chips" role="group" aria-label="Zeitraum"><button class="chip" data-act="fscope" data-v="saison" aria-pressed="'+(ui.fscope==='saison')+'">Saison '+esc(sa)+'</button><button class="chip" data-act="fscope" data-v="alle" aria-pressed="'+(ui.fscope!=='saison')+'">Alle Saisons</button></div>'+
   '<div id="fl">'+fineList()+'</div></section>'+
