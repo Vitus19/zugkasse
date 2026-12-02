@@ -288,11 +288,59 @@ body.subpage #app{padding-bottom:32px}
 .acts.wrap{display:flex;flex-wrap:wrap;gap:8px}
 .acts.wrap .btn{flex:1 1 auto;white-space:nowrap}
 .set .card .acts.wrap{margin-bottom:16px}
+
+
+/* ===== Weniger Pillen: nur Bedienelemente sind rund, Infos sind Text ===== */
+.stack{display:flex;flex-direction:column;gap:20px}
+#view>section{display:block}
+.chips{gap:24px;border-bottom:1px solid var(--line);padding:0;overflow-x:auto}
+.chip,.chip[aria-pressed="true"]{background:transparent;border:0;border-radius:0;padding:0 0 2px;min-height:44px;color:var(--muted);font:500 14px/20px var(--body);position:relative}
+.chip[aria-pressed="true"]{color:var(--gold);font-weight:700;box-shadow:inset 0 -2px 0 var(--gold)}
+.st{font:600 12px/16px var(--body);white-space:nowrap}
+.st.ok{color:var(--good)}.st.open{color:var(--warn)}.st.n{color:var(--muted)}
+.list .row .btn.small,.btn.text{background:transparent;color:var(--gold);border:0;min-height:44px;padding:0 12px;font:600 14px/20px var(--body)}
+.btn.text{width:100%}
+.list .row .btn.small:first-child{margin-left:-12px}
+.search{background:var(--surface);border-radius:16px;min-height:48px;padding:12px 16px;margin:0}
+section>.search{margin-bottom:12px}
+.mh{margin:0}
+.empty{padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
+.note.cap{margin-top:8px}
+/* Siegertreppchen */
+.pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin-bottom:12px;padding:0 4px}
+.pc{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.pc .cr{width:28px;height:28px;color:var(--gold);margin-bottom:4px;font-style:normal}
+.pc .cr svg{width:28px;height:28px;fill:var(--gold-soft);stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.pc .pn{font:600 15px/20px var(--body);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .pa{font:400 13px/18px var(--body);color:var(--muted);margin-bottom:8px}
+.pc .pb{width:100%;border-radius:16px 16px 0 0;background:var(--gold-soft);display:flex;align-items:flex-start;justify-content:center;padding-top:12px}
+.pc .pb b{font:800 24px/32px var(--body);color:var(--gold)}
+.pc.p1 .pb{height:112px;background:var(--gold)}.pc.p1 .pb b{color:#fff}
+.pc.p2 .pb{height:84px}.pc.p3 .pb{height:64px}
+.rn{flex:none;width:24px;font:600 15px/20px var(--body);color:var(--muted);text-align:center}
+/* Dashboards */
+.crow{padding:0 0 16px}.crow:last-child{padding-bottom:0}
+.crow .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px;font:500 15px/20px var(--body)}
+.crow .top b{font:700 15px/20px var(--body);white-space:nowrap}
+.crow .top small{display:block;font:400 12px/16px var(--body);color:var(--muted)}
+.crow .bar{height:8px}
+.cols{display:flex;gap:8px;align-items:flex-end;height:168px}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}
+.cb,.cb2{width:100%;flex:1;display:flex;align-items:flex-end;justify-content:center;gap:4px;min-height:0}
+.cb i{display:block;width:70%;background:var(--gold);border-radius:8px 8px 0 0}
+.cb2 i{display:block;width:40%;border-radius:6px 6px 0 0}
+.cb2 i.in,.dot.in{background:var(--good)}.cb2 i.out,.dot.out{background:var(--warn)}
+.cv{font:600 12px/16px var(--body);color:var(--ink);margin-bottom:4px;white-space:nowrap}
+.cl{font:400 12px/16px var(--body);color:var(--muted);margin-top:8px;white-space:nowrap}
+.legend{display:flex;gap:16px;margin-bottom:12px;font:400 13px/18px var(--body);color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.set .card,.stack .card{padding:16px}
 </style>
 </head>
 <body>
 <div id="app">
-  <header><button class="hbtn" id="back" data-act="back" aria-label="Zurück" hidden><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="hd"><span class="tag">Tackhütter Jägermeister</span><h1 id="ttl">Zugkasse</h1></div><button class="hbtn" data-act="settings" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
+  <header><button class="hbtn" id="back" data-act="back" aria-label="Zurück" hidden><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="hd"><span class="tag">Tackhütter Jägermeister</span><h1 id="ttl">Zugkasse</h1></div><button class="hbtn" id="dashb" data-act="dash" aria-label="Statistiken" hidden><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="9" rx="2"/><rect x="13.5" y="3.5" width="7" height="5" rx="2"/><rect x="13.5" y="11.5" width="7" height="9" rx="2"/><rect x="3.5" y="15.5" width="7" height="5" rx="2"/></svg></button><button class="hbtn" data-act="settings" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
   <main id="view"></main>
   <nav id="nav" aria-label="Hauptmenü"></nav>
 </div>
@@ -516,7 +564,7 @@ function wireBeleg(key,has){
 var CLIP='<svg class="clip" viewBox="0 0 24 24" aria-label="Beleg vorhanden"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg>';
 
 /* ---------- Zustand der Oberfläche ---------- */
-var ui={tab:'home',kasse:'buch',strafen:'buch',filter:'alle',q:'',autoNew:0,mEnd:'',kq:'',fscope:'alle',zug:'mem'};
+var ui={tab:'home',kasse:'buch',strafen:'buch',filter:'alle',q:'',autoNew:0,mEnd:'',kq:'',fscope:'alle',zug:'mem',bq:'',fq:'',page:''};
 var ICON={
   home:'<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>',
   kasse:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>',
@@ -573,17 +621,24 @@ function bookRow(b){
   return '<button class="row hi" data-act="editBook" data-id="'+b.id+'"><i class="ic'+(s>0?' in':'')+'">'+ICON[CATIC[b.type]||(s>0?'inn':'outt')]+'</i><div class="main"><div class="t">'+esc(b.text||b.type)+(b.beleg?CLIP:'')+'</div><div class="s">'+esc(b.type)+(b.person?' · '+esc(b.person):'')+(b.auto?' · automatisch':'')+'</div></div><div class="end"><div class="amt '+(s>0?'pos':'neg')+'">'+(s>0?'+':'−')+' '+eur(b.amount)+'</div><div class="d">'+fshort(b.date)+'</div></div></button>';
 }
 
+function norm(x){return String(x==null?'':x).toLowerCase()}
+function hit(q,parts){var h=norm(parts.join(' ')),t=norm(q).split(/\s+/).filter(Boolean);return t.every(function(w){return h.indexOf(w)>-1})}
+function searchBox(id,ph,val){return '<input class="search" id="'+id+'" type="search" placeholder="'+ph+'" value="'+esc(val)+'" aria-label="'+ph+'" autocomplete="off">'}
+function bookList(){
+  var f=ui.filter,q=ui.bq;
+  var list=S.bookings.filter(function(b){return(f==='alle'||(f==='in'&&sign(b.type)>0)||(f==='out'&&sign(b.type)<0))&&(!q||hit(q,[b.text,b.type,b.person,String(b.amount).replace('.',','),eur(b.amount),fshort(b.date),mlong(b.date.slice(0,7))]))}).sort(function(a,b){return b.date<a.date?-1:b.date>a.date?1:b.id-a.id});
+  var out='',cur='';
+  list.forEach(function(b){var m=b.date.slice(0,7);if(m!==cur){if(cur)out+='</div></section>';out+='<section><div class="mh"><span>'+mlong(m)+'</span></div><div class="list">';cur=m}out+=bookRow(b)});
+  if(cur)out+='</div></section>';
+  return out||'<div class="empty">'+(q?'Nichts gefunden.':'Keine Buchungen.')+'</div>';
+}
 function vKasse(){
   var seg='<div class="seg" role="group" aria-label="Kassenbereich">'+[['buch','Buchungen'],['beit','Beiträge'],['offen','Offen'],['reg','Regelmäßig']].map(function(x){return '<button data-act="kseg" data-v="'+x[0]+'" aria-pressed="'+(ui.kasse===x[0])+'">'+x[1]+(x[0]==='offen'?' ('+openCount()+')':'')+'</button>'}).join('')+'</div>';
   if(ui.kasse==='beit')return seg+vBeitrag();
   if(ui.kasse==='offen')return seg+vOffen();
   if(ui.kasse==='reg')return seg+vReg();
   var f=ui.filter,chips=[['alle','Alle'],['in','Einnahmen'],['out','Ausgaben']];
-  var list=S.bookings.filter(function(b){return f==='alle'||(f==='in'&&sign(b.type)>0)||(f==='out'&&sign(b.type)<0)}).sort(function(a,b){return b.date<a.date?-1:b.date>a.date?1:b.id-a.id});
-  var out='',cur='';
-  list.forEach(function(b){var m=b.date.slice(0,7);if(m!==cur){if(cur)out+='</div></div>';out+='<section><div class="mh">'+mlong(m)+'</div><div class="list">';cur=m}out+=bookRow(b)});
-  if(cur)out+='</div></section>';
-  return seg+'<div class="chips">'+chips.map(function(c){return '<button class="chip" data-act="filter" data-v="'+c[0]+'" aria-pressed="'+(f===c[0])+'">'+c[1]+'</button>'}).join('')+'</div>'+(out||'<div class="card empty">Keine Buchungen.</div>');
+  return seg+searchBox('bq','Buchungen suchen: Text, Person, Betrag …',ui.bq)+'<div class="chips" role="group" aria-label="Filter">'+chips.map(function(c){return '<button class="chip" data-act="filter" data-v="'+c[0]+'" aria-pressed="'+(f===c[0])+'">'+c[1]+'</button>'}).join('')+'</div><div id="bl" class="stack">'+bookList()+'</div>';
 }
 
 function vBeitrag(){
@@ -670,27 +725,70 @@ function zugschnulli(){
 function vKat(){
   return '<input class="search" id="kq" type="search" placeholder="Suchen: § oder Stichwort" value="'+esc(ui.kq)+'" aria-label="Strafenordnung durchsuchen"><div id="kl">'+catRows(ui.kq.toLowerCase(),false,'showEntry')+'</div><div class="note">'+STAND+'. Die Kurzfassungen helfen beim Verhängen, verbindlich ist der Wortlaut der Ordnung. Neue Tatbestände legst du mit dem Plus-Knopf an.</div>';
 }
+function finePill(f){
+  if(f.verjaehrt)return '<span class="st n">verjährt</span>';
+  var o='';
+  if(f.betrag>0)o+='<span class="st '+(f.paid?'ok':'open')+'">'+(f.paid?'bezahlt':'offen')+'</span>';
+  if(f.natural)o+='<span class="st '+(f.erledigt?'ok':'open')+'">'+(f.erledigt?'erledigt':'Aufgabe')+'</span>';
+  return o;
+}
+function fineList(){
+  var sa=S.settings.saison,sc=ui.fscope==='saison'?sa:null,q=ui.fq;
+  var fl=S.fines.filter(function(f){return(!sc||f.saison===sc)&&(!q||hit(q,[f.person,f.delikt,f.text,f.natural,f.par,f.saison,String(f.betrag).replace('.',','),eur(f.betrag),f.date?fshort(f.date):'',f.paid?'bezahlt':'offen',f.verjaehrt?'verjährt':'']))});
+  var list=fl.slice().sort(function(a,b){var x=fkey(a),y=fkey(b);return y<x?-1:y>x?1:b.id-a.id});
+  return '<div class="list">'+(list.map(function(f){return '<button class="row hi" data-act="editFine" data-id="'+f.id+'"><i class="ic">'+(f.par?'§'+esc(String(f.par)):ICON.strafen)+'</i><div class="main"><div class="t">'+esc(f.person)+'</div><div class="s">'+esc(f.delikt)+(f.spiess?' · Spieß ×2':'')+'</div></div><div class="end"><div class="amt">'+(f.betrag>0?eur(f.betrag):'–')+'</div>'+finePill(f)+'</div></button>'}).join('')||'<div class="empty">'+(q?'Nichts gefunden.':'Noch keine Strafen.')+'</div>')+'</div>';
+}
+function podium(rk){
+  var slot=[1,0,2];
+  var cols=slot.map(function(i){var r=rk[i];if(!r)return '<div class="pc"></div>';
+    return '<div class="pc p'+(i+1)+'">'+(i===0?'<i class="cr">'+ICON.crown+'</i>':'')+'<div class="pn">'+esc(r[0])+'</div><div class="pa">'+eur(r[1])+'</div><div class="pb"><b>'+(i+1)+'</b></div></div>'}).join('');
+  var rest=rk.slice(3);
+  return '<div class="pod" role="img" aria-label="Siegertreppchen: '+rk.slice(0,3).map(function(r,i){return (i+1)+'. '+r[0]+' '+eur(r[1])}).join(', ')+'">'+cols+'</div>'+
+    (rest.length?'<div class="list">'+rest.map(function(r,i){return '<div class="row"><div class="rn">'+(i+4)+'</div><div class="main"><div class="t">'+esc(r[0])+'</div></div><div class="amt">'+eur(r[1])+'</div></div>'}).join('')+'</div>':'');
+}
 function vStrafen(){
   var seg='<div class="seg" role="group" aria-label="Strafenbereich">'+[['buch','Strafenbuch'],['kat','Ordnung']].map(function(x){return '<button data-act="sseg" data-v="'+x[0]+'" aria-pressed="'+(ui.strafen===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>';
   if(ui.strafen==='kat')return seg+vKat();
-  var sa=S.settings.saison,sc=ui.fscope==='saison'?sa:null,zs=zugschnulli();
-  var rk=finesBy(sc),mx=rk.length?rk[0][1]:1;
-  var fl=S.fines.filter(function(f){return !sc||f.saison===sc});
-  var tot=fl.reduce(function(a,f){return f.verjaehrt?a:a+f.betrag},0);
-  var list=fl.slice().sort(function(a,b){var x=fkey(a),y=fkey(b);return y<x?-1:y>x?1:b.id-a.id});
-  var pill=function(f){
-    var o='';
-    if(f.verjaehrt)return '<span class="pill n">verjährt</span>';
-    if(f.betrag>0)o+='<span class="pill '+(f.paid?'ok':'open')+'">'+(f.paid?'bezahlt':'offen')+'</span> ';
-    if(f.natural)o+='<span class="pill '+(f.erledigt?'ok':'open')+'">'+(f.erledigt?'erledigt':'Aufgabe')+'</span>';
-    return o;
-  };
+  var sa=S.settings.saison,zs=zugschnulli(),rk=finesBy(sa);
   return seg+
-  '<section class="card"><div class="sub">Zugschnulli '+esc(sa)+'</div>'+(zs.names.length?'<div class="big" style="font-size:34px">'+esc(zs.names.join(' & '))+'</div><div class="sub" style="margin-top:4px">'+eur(zs.sum)+' einfache Strafsumme (§ 53)'+(zs.names.length>1?' · Gleichstand: Los oder Trink-Entscheid':'')+'</div>':'<div style="margin-top:4px">Noch keine Strafen in der Saison '+esc(sa)+'.</div>')+'</section>'+
-  '<div class="chips"><button class="chip" data-act="fscope" data-v="saison" aria-pressed="'+(ui.fscope==='saison')+'">Saison '+esc(sa)+'</button><button class="chip" data-act="fscope" data-v="alle" aria-pressed="'+(ui.fscope!=='saison')+'">Alle Saisons</button></div>'+
-  '<section class="card"><h2>Rangliste · '+eur(tot)+'</h2>'+(rk.map(function(r){return '<div class="rank"><span>'+esc(r[0])+'</span><div class="bar"><i style="width:'+(r[1]/mx*100)+'%"></i></div><b>'+eur(r[1])+'</b></div>'}).join('')||'<div class="note">Keine Strafen.</div>')+'</section>'+
-  '<div class="list">'+(list.map(function(f){return '<button class="row hi" data-act="editFine" data-id="'+f.id+'"><i class="ic par">'+(f.par?'§'+esc(String(f.par)):ICON.strafen)+'</i><div class="main"><div class="t">'+esc(f.person)+'</div><div class="s">'+esc(f.delikt)+(f.spiess?' · Spieß ×2':'')+'</div></div><div class="end"><div class="amt">'+(f.betrag>0?eur(f.betrag):'–')+'</div>'+pill(f)+'</div></button>'}).join('')||'<div class="empty">Noch keine Strafen.</div>')+'</div>'+
-  '<div class="acts" style="margin-top:12px"><button class="btn ghost small" data-act="verj">Verjährung prüfen (§ 6)</button></div>';
+  '<section><div class="mh"><span>Zugschnulli '+esc(sa)+'</span></div>'+(rk.length?podium(rk)+'<div class="note cap">Einfache Strafsumme (§ 53)'+(zs.names.length>1?' · Gleichstand: Los oder Trink-Entscheid':'')+'</div>':'<div class="note">Noch keine Strafen in der Saison '+esc(sa)+'.</div>')+'</section>'+
+  '<section><div class="mh"><span>Alle Strafen</span></div>'+searchBox('fq','Strafen suchen: Name, Delikt, § …',ui.fq)+
+  '<div class="chips" role="group" aria-label="Zeitraum"><button class="chip" data-act="fscope" data-v="saison" aria-pressed="'+(ui.fscope==='saison')+'">Saison '+esc(sa)+'</button><button class="chip" data-act="fscope" data-v="alle" aria-pressed="'+(ui.fscope!=='saison')+'">Alle Saisons</button></div>'+
+  '<div id="fl">'+fineList()+'</div></section>'+
+  '<button type="button" class="btn text" data-act="verj">Verjährung prüfen (§ 6)</button>';
+}
+
+function cbar(label,val,max,col,sub){return '<div class="crow"><div class="top"><span>'+esc(label)+(sub?'<small>'+sub+'</small>':'')+'</span><b>'+eur(val)+'</b></div><div class="bar"><i style="width:'+Math.max(2,val/(max||1)*100)+'%;'+(col?'background:'+col:'')+'"></i></div></div>'}
+function kpi(k,v,cls){return '<div class="tile"><div class="k">'+k+'</div><div class="v'+(cls?' '+cls:'')+'">'+v+'</div></div>'}
+function vDashS(){
+  var fl=S.fines.filter(function(f){return !f.verjaehrt}),sum=function(a){return a.reduce(function(x,f){return x+f.betrag},0)};
+  var tot=sum(fl),paid=sum(fl.filter(function(f){return f.paid})),open=tot-paid;
+  var tasks=S.fines.filter(function(f){return f.natural&&!f.erledigt&&!f.verjaehrt}).length;
+  var all=finesBy(null),mx=all.length?all[0][1]:1;
+  var ss={};fl.forEach(function(f){var k=f.saison||'ohne Saison';ss[k]=(ss[k]||0)+f.betrag});
+  var sk=Object.keys(ss).sort(),smx=Math.max.apply(null,sk.map(function(k){return ss[k]}).concat([1]));
+  var dc={};fl.forEach(function(f){dc[f.delikt]=(dc[f.delikt]||0)+1});
+  var top=Object.keys(dc).sort(function(a,b){return dc[b]-dc[a]}).slice(0,5),dmx=top.length?dc[top[0]]:1;
+  return '<div class="stack">'+
+  '<div class="grid2">'+kpi('Strafen gesamt',eur(tot))+kpi('Anzahl',String(fl.length))+kpi('Noch offen',eur(open),'neg')+kpi('Offene Aufgaben',String(tasks))+'</div>'+
+  '<section><div class="mh"><span>Gesamt-Rangliste</span></div><div class="card">'+(all.length?all.map(function(r,i){return cbar((i+1)+'. '+r[0],r[1],mx)}).join(''):'<div class="note">Noch keine Strafen.</div>')+'<div class="note cap">Alle Saisons, einfache Strafsumme</div></div></section>'+
+  (sk.length?'<section><div class="mh"><span>Strafen je Saison</span></div><div class="card"><div class="cols" role="img" aria-label="Strafensumme je Saison">'+sk.map(function(k){return '<div class="col"><div class="cv">'+eur(ss[k]).replace(',00','')+'</div><div class="cb"><i style="height:'+Math.max(4,ss[k]/smx*100)+'%"></i></div><div class="cl">'+esc(k)+'</div></div>'}).join('')+'</div></div></section>':'')+
+  (top.length?'<section><div class="mh"><span>Häufigste Delikte</span></div><div class="card">'+top.map(function(k){return '<div class="crow"><div class="top"><span>'+esc(k)+'</span><b>'+dc[k]+'×</b></div><div class="bar"><i style="width:'+dc[k]/dmx*100+'%"></i></div></div>'}).join('')+'</div></section>':'')+
+  '<section><div class="mh"><span>Zahlungsquote</span></div><div class="card"><div class="crow"><div class="top"><span>Bezahlt</span><b>'+(tot?Math.round(paid/tot*100):0)+' %</b></div><div class="bar"><i style="width:'+(tot?paid/tot*100:0)+'%"></i></div></div><div class="note cap">'+eur(paid)+' von '+eur(tot)+' bezahlt</div></div></section></div>';
+}
+function vDashK(){
+  var yr=TODAY.slice(0,4),ms=allMonths().slice(-6);
+  var inM={},outM={};
+  S.bookings.forEach(function(b){var m=b.date.slice(0,7),s=sign(b.type);(s>0?inM:outM)[m]=((s>0?inM:outM)[m]||0)+b.amount});
+  var mx=Math.max.apply(null,ms.map(function(m){return Math.max(inM[m]||0,outM[m]||0)}).concat([1]));
+  var cat=function(dir){var o={};S.bookings.filter(function(b){return b.date.slice(0,4)===yr&&sign(b.type)===dir}).forEach(function(b){o[b.type]=(o[b.type]||0)+b.amount});var k=Object.keys(o).sort(function(a,b){return o[b]-o[a]});return {k:k,o:o,m:k.length?o[k[0]]:1}};
+  var ci=cat(1),co=cat(-1),yi=yearSum(1),yo=yearSum(-1);
+  var block=function(c,col){return c.k.length?c.k.map(function(k){return cbar(k,c.o[k],c.m,col)}).join(''):'<div class="note">Noch keine Buchungen in '+yr+'.</div>'};
+  return '<div class="stack">'+
+  '<div class="grid2">'+kpi('Kassenstand',eur(balance()),balance()<0?'neg':'')+kpi('Offene Posten',eur(openTotal()),'neg')+kpi('Einnahmen '+yr,'+ '+eur(yi),'pos')+kpi('Ausgaben '+yr,'− '+eur(yo),'neg')+'</div>'+
+  '<section><div class="mh"><span>Monatsverlauf</span></div><div class="card"><div class="legend"><span><i class="dot in"></i>Einnahmen</span><span><i class="dot out"></i>Ausgaben</span></div><div class="cols two" role="img" aria-label="Einnahmen und Ausgaben der letzten Monate">'+ms.map(function(m){var a=inM[m]||0,b=outM[m]||0;return '<div class="col"><div class="cb2"><i class="in" style="height:'+(a?Math.max(3,a/mx*100):0)+'%" title="'+eur(a)+'"></i><i class="out" style="height:'+(b?Math.max(3,b/mx*100):0)+'%" title="'+eur(b)+'"></i></div><div class="cl">'+mshort(m)+'</div></div>'}).join('')+'</div><div class="note cap">Saldo '+yr+': '+(yi-yo>=0?'+ ':'− ')+eur(Math.abs(yi-yo))+'</div></div></section>'+
+  '<section><div class="mh"><span>Ausgaben nach Kategorie '+yr+'</span></div><div class="card">'+block(co,'var(--warn)')+'</div></section>'+
+  '<section><div class="mh"><span>Einnahmen nach Kategorie '+yr+'</span></div><div class="card">'+block(ci)+'</div></section></div>';
 }
 
 function vZug(){
@@ -713,12 +811,12 @@ function vZug(){
 /* ---------- Rendern ---------- */
 function render(){
   var v=$('#view');
-  var sp=ui.page==='settings';document.body.classList.toggle('subpage',sp);$('#back').hidden=!sp;document.querySelector('[data-act=settings]').hidden=sp;
-  v.innerHTML=sp?vSettings():ui.tab==='home'?vHome():ui.tab==='kasse'?vKasse():ui.tab==='strafen'?vStrafen():vZug();
+  var sp=ui.page;document.body.classList.toggle('subpage',!!sp);$('#back').hidden=!sp;document.querySelector('[data-act=settings]').hidden=!!sp;$('#dashb').hidden=!!sp||(ui.tab!=='kasse'&&ui.tab!=='strafen');
+  v.innerHTML=sp==='settings'?vSettings():sp==='dashK'?vDashK():sp==='dashS'?vDashS():ui.tab==='home'?vHome():ui.tab==='kasse'?vKasse():ui.tab==='strafen'?vStrafen():vZug();
   var nb=TABS.map(function(t){return '<button data-act="tab" data-v="'+t[0]+'"'+(ui.tab===t[0]?' aria-current="page"':'')+'>'+ICON[t[0]]+'<span>'+t[1]+'</span></button>'});
   nb.splice(2,0,'<button class="navplus" data-act="plus" aria-label="Eintrag hinzufügen">'+ICON.plus+'</button>');
   $('#nav').innerHTML=nb.join('');
-  var ttl={home:'Zugkasse',kasse:'Kasse',strafen:'Strafenbuch',inv:'Zug'};$('#ttl').textContent=sp?'Einstellungen':ttl[ui.tab];
+  var ttl={home:'Zugkasse',kasse:'Kasse',strafen:'Strafenbuch',inv:'Zug'};$('#ttl').textContent=sp==='settings'?'Einstellungen':sp==='dashK'?'Finanzen':sp==='dashS'?'Strafen-Statistik':ttl[ui.tab];
   save();
 }
 
@@ -995,6 +1093,7 @@ document.addEventListener('click',function(e){
     case 'goOpen':ui.tab='kasse';ui.kasse='offen';render();window.scrollTo(0,0);break;
     case 'goReg':ui.tab='kasse';ui.kasse='reg';ui.autoNew=0;render();window.scrollTo(0,0);break;
     case 'settings':ui.page='settings';render();window.scrollTo(0,0);break;
+    case 'dash':ui.page=ui.tab==='kasse'?'dashK':'dashS';render();window.scrollTo(0,0);break;
     case 'back':ui.page='';render();window.scrollTo(0,0);break;
     case 'saveSettings':saveSettings();break;
     case 'close':closeSheet();var af0=afterClose;afterClose=null;if(af0)af0();break;
@@ -1061,7 +1160,9 @@ document.addEventListener('submit',function(e){
   if(!onSubmit)return;
   if(onSubmit(vals())!==false){closeSheet();render();var af=afterClose;afterClose=null;if(af)af()}
 });
-document.addEventListener('input',function(e){if(e.target.id==='kq'){ui.kq=e.target.value;$('#kl').innerHTML=catRows(ui.kq.toLowerCase(),false,'showEntry');return}
+document.addEventListener('input',function(e){if(e.target.id==='bq'){ui.bq=e.target.value;$('#bl').innerHTML=bookList();return}
+  if(e.target.id==='fq'){ui.fq=e.target.value;$('#fl').innerHTML=fineList();return}
+  if(e.target.id==='kq'){ui.kq=e.target.value;$('#kl').innerHTML=catRows(ui.kq.toLowerCase(),false,'showEntry');return}
   if(e.target.id==='q'){ui.q=e.target.value;var pos=e.target.selectionStart;$('#view').innerHTML=vZug();var n=$('#q');n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}});
 function plusAction(){
   if(ui.tab==='home')quickMenu();
