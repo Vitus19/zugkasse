@@ -227,6 +227,37 @@ nav .navplus svg{width:26px;height:26px;stroke-width:2.4}
 .kp button{min-height:48px;border:0;border-radius:12px;background:var(--surface);font:600 20px/28px var(--body);color:var(--ink);display:flex;align-items:center;justify-content:center}
 .kp button:active{background:var(--raise)}
 .seg button{font-size:13px;letter-spacing:-.2px;white-space:nowrap}
+
+
+/* ===== Listen wie im Vorbild: Karte, Icon-Kachel, Titel/Untertitel, Betrag/Datum rechts ===== */
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile .k{white-space:nowrap;font-size:13px;line-height:20px}
+.tile .v{font:700 20px/28px var(--body);white-space:nowrap;letter-spacing:-.3px}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:0 4px 8px}
+.mh .lnk{border:0;background:transparent;color:var(--gold);font:600 14px/20px var(--body);min-height:44px;padding:0 4px;margin:-12px 0}
+.list{background:var(--surface);border-radius:24px;padding:4px 16px;overflow:hidden}
+.list>.mh{padding:12px 0 4px}
+.row{position:relative;padding:12px 0;min-height:64px;border:0;gap:12px}
+.row+.row::before{content:"";position:absolute;top:0;left:0;right:0;border-top:1px solid var(--line)}
+.row.hi+.row.hi::before{left:52px}
+.list .row+.row::before{border-color:#dfe7e2}
+.row .t{font:600 15px/20px var(--body)}
+.row .s{font:400 13px/18px var(--body);color:var(--muted)}
+.row.hi .t,.row.hi .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .end{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;max-width:45%}
+.row .d{font:400 12px/16px var(--body);color:var(--muted);white-space:nowrap}
+.row .amt{font:700 15px/20px var(--body)}
+.ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--gold-soft);color:var(--gold);display:flex;align-items:center;justify-content:center;font:700 13px/16px var(--body);font-style:normal;letter-spacing:-.2px}
+.ic.in{background:var(--gold);color:#fff}
+.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chev{flex:none;display:flex;color:var(--muted)}
+.chev svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.avatar{border-radius:12px}
+.row .pill{padding:0;background:transparent;font:500 12px/16px var(--body)}
+.row .pill.open,.row .pill.n{color:var(--warn)}
+.row .pill.ok{color:var(--good)}
+main>section+section,#view>section+section{margin-top:4px}
+section>.mh{padding-top:8px}
 </style>
 </head>
 <body>
@@ -461,6 +492,10 @@ var ICON={
   kasse:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>',
   strafen:'<svg viewBox="0 0 24 24"><path d="M5 20V4h11l-1.5 4L16 12H5"/></svg>',
   inv:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M18 14.5c2.2.3 3.6 1.9 4 4.5"/></svg>',
+  inn:'<svg viewBox="0 0 24 24"><path d="M17 7L7 17M7 8v9h9"/></svg>',
+  outt:'<svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg>',
+  chev:'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
+  box:'<svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v9l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v9"/></svg>',
   plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
   beit:'<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>',
   ausg:'<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>',
@@ -482,7 +517,7 @@ function vHome(){
   '<button class="card row" data-act="goOpen"><div class="main"><div class="t">Offene Posten</div><div class="s">'+oc+' offene Posten: Beiträge, Strafen, Rechnungen</div></div><div class="amt warnc">'+eur(o)+'</div></button>'+
   '<section class="card"><h2>Beiträge '+mlong(CUR)+'</h2><div style="display:flex;justify-content:space-between;margin-bottom:8px"><span>'+mp+' von '+pay.length+' bezahlt</span><b>'+Math.round(mp/np*100)+' %</b></div><div class="bar"><i style="width:'+(mp/np*100)+'%;background:var(--good)"></i></div></section>'+
   '<section class="card"><h2>Bußgeldsünder '+S.settings.saison+'</h2>'+(rk.length?'':'<div class="note">Noch keine Strafen in dieser Saison.</div>')+rk.map(function(r){return '<div class="rank"><span>'+esc(r[0])+'</span><div class="bar"><i style="width:'+(r[1]/mx*100)+'%"></i></div><b>'+eur(r[1])+'</b></div>'}).join('')+'</section>'+
-  '<section><div class="mh">Zuletzt gebucht</div><div class="list">'+last.map(bookRow).join('')+'</div></section>'+
+  '<section><div class="mh"><span>Zuletzt gebucht</span><button type="button" class="lnk" data-act="tab" data-v="kasse">Alle</button></div><div class="list">'+last.map(bookRow).join('')+'</div></section>'+
   backupCard();
 }
 
@@ -493,7 +528,7 @@ function backupCard(){
 }
 function bookRow(b){
   var s=sign(b.type);
-  return '<button class="row" data-act="editBook" data-id="'+b.id+'"><div class="main"><div class="t">'+esc(b.text||b.type)+(b.beleg?CLIP:'')+'</div><div class="s">'+esc(b.type)+(b.person?' · '+esc(b.person):'')+' · '+fshort(b.date)+(b.auto?' · automatisch':'')+'</div></div><div class="amt '+(s>0?'pos':'neg')+'">'+(s>0?'+':'−')+' '+eur(b.amount)+'</div></button>';
+  return '<button class="row hi" data-act="editBook" data-id="'+b.id+'"><i class="ic'+(s>0?' in':'')+'">'+(s>0?ICON.inn:ICON.outt)+'</i><div class="main"><div class="t">'+esc(b.text||b.type)+(b.beleg?CLIP:'')+'</div><div class="s">'+esc(b.type)+(b.person?' · '+esc(b.person):'')+(b.auto?' · automatisch':'')+'</div></div><div class="end"><div class="amt '+(s>0?'pos':'neg')+'">'+(s>0?'+':'−')+' '+eur(b.amount)+'</div><div class="d">'+fshort(b.date)+'</div></div></button>';
 }
 
 function vKasse(){
@@ -504,8 +539,8 @@ function vKasse(){
   var f=ui.filter,chips=[['alle','Alle'],['in','Einnahmen'],['out','Ausgaben']];
   var list=S.bookings.filter(function(b){return f==='alle'||(f==='in'&&sign(b.type)>0)||(f==='out'&&sign(b.type)<0)}).sort(function(a,b){return b.date<a.date?-1:b.date>a.date?1:b.id-a.id});
   var out='',cur='';
-  list.forEach(function(b){var m=b.date.slice(0,7);if(m!==cur){if(cur)out+='</div>';out+='<div class="list"><div class="mh">'+mlong(m)+'</div>';cur=m}out+=bookRow(b)});
-  if(cur)out+='</div>';
+  list.forEach(function(b){var m=b.date.slice(0,7);if(m!==cur){if(cur)out+='</div></div>';out+='<section><div class="mh">'+mlong(m)+'</div><div class="list">';cur=m}out+=bookRow(b)});
+  if(cur)out+='</div></section>';
   return seg+'<div class="chips">'+chips.map(function(c){return '<button class="chip" data-act="filter" data-v="'+c[0]+'" aria-pressed="'+(f===c[0])+'">'+c[1]+'</button>'}).join('')+'</div>'+(out||'<div class="card empty">Keine Buchungen.</div>');
 }
 
@@ -612,7 +647,7 @@ function vStrafen(){
   '<section class="card"><div class="sub">Zugschnulli '+esc(sa)+'</div>'+(zs.names.length?'<div class="big" style="font-size:34px">'+esc(zs.names.join(' & '))+'</div><div class="sub" style="margin-top:4px">'+eur(zs.sum)+' einfache Strafsumme (§ 53)'+(zs.names.length>1?' · Gleichstand: Los oder Trink-Entscheid':'')+'</div>':'<div style="margin-top:4px">Noch keine Strafen in der Saison '+esc(sa)+'.</div>')+'</section>'+
   '<div class="chips"><button class="chip" data-act="fscope" data-v="saison" aria-pressed="'+(ui.fscope==='saison')+'">Saison '+esc(sa)+'</button><button class="chip" data-act="fscope" data-v="alle" aria-pressed="'+(ui.fscope!=='saison')+'">Alle Saisons</button></div>'+
   '<section class="card"><h2>Rangliste · '+eur(tot)+'</h2>'+(rk.map(function(r){return '<div class="rank"><span>'+esc(r[0])+'</span><div class="bar"><i style="width:'+(r[1]/mx*100)+'%"></i></div><b>'+eur(r[1])+'</b></div>'}).join('')||'<div class="note">Keine Strafen.</div>')+'</section>'+
-  '<div class="list">'+(list.map(function(f){return '<button class="row" data-act="editFine" data-id="'+f.id+'"><div class="main"><div class="t">'+esc(f.person)+' · '+esc(f.delikt)+(f.spiess?' (Spieß ×2)':'')+'</div><div class="s">'+(fwhen(f)||'')+(f.text?' · '+esc(f.text):'')+(f.natural?' · '+esc(f.natural):'')+'</div></div><div style="text-align:right"><div class="amt">'+(f.betrag>0?eur(f.betrag):'–')+'</div>'+pill(f)+'</div></button>'}).join('')||'<div class="empty">Noch keine Strafen.</div>')+'</div>'+
+  '<div class="list">'+(list.map(function(f){return '<button class="row hi" data-act="editFine" data-id="'+f.id+'"><i class="ic par">'+(f.par?'§'+esc(String(f.par)):ICON.strafen)+'</i><div class="main"><div class="t">'+esc(f.person)+'</div><div class="s">'+esc(f.delikt)+(f.spiess?' · Spieß ×2':'')+'</div></div><div class="end"><div class="amt">'+(f.betrag>0?eur(f.betrag):'–')+'</div>'+pill(f)+'</div></button>'}).join('')||'<div class="empty">Noch keine Strafen.</div>')+'</div>'+
   '<div class="acts" style="margin-top:12px"><button class="btn ghost small" data-act="verj">Verjährung prüfen (§ 6)</button></div>';
 }
 
@@ -622,15 +657,15 @@ function vZug(){
     var cnt=function(st){return S.members.filter(function(p){return S.mprops[p].status===st}).length};
     var ord=STATI.slice(),mem=S.members.slice().sort(function(a,b){var x=ord.indexOf(S.mprops[a].status),y=ord.indexOf(S.mprops[b].status);return x-y||S.members.indexOf(a)-S.members.indexOf(b)});
     return seg+'<div class="stats"><div><b>'+cnt('aktiv')+'</b><span>Aktiv</span></div><div><b>'+cnt('passiv')+'</b><span>Passiv</span></div><div><b>'+(cnt('ruhend')+cnt('Ehrenmitglied'))+'</b><span>Ruhend/Ehren</span></div><div><b>'+eur(S.settings.rateAktiv)+'</b><span>Beitrag Aktiv</span></div></div>'+
-    '<div class="list">'+(mem.map(function(p){var m=S.mprops[p],o=m.status==='ausgetreten'?{months:[],total:0}:openOf(p),r=rate(p);
-      return '<button class="row" data-act="editMemberZ" data-p="'+esc(p)+'"><div class="avatar">'+esc(p.charAt(0))+'</div><div class="main"><div class="t">'+esc(p)+'</div><div class="s">'+esc(m.status)+(r>0?' · '+eur(r)+(m.koenig>0?' + '+eur(m.koenig)+' Königsgeld':''):'')+'</div></div><div style="text-align:right">'+(o.total>0?'<span class="pill open">'+eur(o.total)+' offen</span>':(m.status==='ausgetreten'||r===0?'':'<span class="pill ok">bezahlt</span>'))+'</div></button>'}).join('')||'<div class="empty">Noch keine Mitglieder. Mit dem Plus-Knopf legst du eines an.</div>')+'</div>';
+    '<div class="list">'+(mem.map(function(p){var m=S.mprops[p];
+      return '<button class="row hi" data-act="editMemberZ" data-p="'+esc(p)+'"><div class="avatar">'+esc(p.charAt(0))+'</div><div class="main"><div class="t">'+esc(p)+'</div><div class="s">'+esc(m.status)+'</div></div><i class="chev">'+ICON.chev+'</i></button>'}).join('')||'<div class="empty">Noch keine Mitglieder. Mit dem Plus-Knopf legst du eines an.</div>')+'</div>';
   }
   var q=ui.q.toLowerCase();
   var list=S.inventory.filter(function(i){return !q||(i.name+' '+i.ort+' '+i.stifter).toLowerCase().indexOf(q)>-1});
   var tot=S.inventory.reduce(function(a,i){return a+(i.kasse?i.preis:0)},0);
   return seg+'<div class="grid2"><div class="tile"><div class="k">Gegenstände</div><div class="v">'+S.inventory.length+'</div></div><div class="tile"><div class="k">Aus der Kasse bezahlt</div><div class="v">'+eur(tot)+'</div></div></div>'+
   '<input class="search" id="q" type="search" placeholder="Suchen: Gegenstand, Person …" value="'+esc(ui.q)+'" aria-label="Inventar durchsuchen">'+
-  '<div class="list">'+(list.map(function(i){return '<button class="row" data-act="editInv2" data-id="'+i.id+'"><div class="amt" style="width:30px;color:var(--muted)">'+i.nr+'</div><div class="main"><div class="t">'+esc(i.name)+'</div><div class="s">bei '+esc(i.ort||'–')+(i.stifter?' · gestiftet von '+esc(i.stifter):'')+'</div></div><div style="text-align:right"><div class="amt">'+(i.preis?eur(i.preis):'–')+'</div><span class="pill '+(i.kasse?'n':'ok')+'">'+(i.kasse?'aus Kasse':'Spende')+'</span></div></button>'}).join('')||'<div class="empty">Nichts gefunden.</div>')+'</div>';
+  '<div class="list">'+(list.map(function(i){return '<button class="row hi" data-act="editInv2" data-id="'+i.id+'"><i class="ic">'+ICON.box+'</i><div class="main"><div class="t">'+esc(i.name)+'</div><div class="s">bei '+esc(i.ort||'–')+(i.stifter?' · von '+esc(i.stifter):'')+'</div></div><div class="end"><div class="amt">'+(i.preis?eur(i.preis):'–')+'</div><div class="d">'+(i.kasse?'aus Kasse':'Spende')+'</div></div></button>'}).join('')||'<div class="empty">Nichts gefunden.</div>')+'</div>';
 }
 
 /* ---------- Rendern ---------- */
