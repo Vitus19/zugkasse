@@ -256,17 +256,20 @@ function beitragPaid(p,m){return S.bookings.some(function(b){return b.type==='Be
 function missing(p){return rate(p)>0&&S.mprops[p].status!=='ausgetreten'?dueMonths().filter(function(m){return !beitragPaid(p,m)}):[]}
 function fineEinfach(f){return f.spiess?f.betrag/2:f.betrag}
 function openFines(){return S.fines.filter(function(f){return !f.paid&&!f.verjaehrt&&f.betrag>0})}
-function openInv(){return S.invoices.filter(function(i){return !i.paid})}
+function openInv(){return S.invoices.filter(function(i){return !i.paid&&i.art!=='ein'})}
+function openClaims(p){return S.invoices.filter(function(i){return !i.paid&&i.art==='ein'&&(p==null||i.empfaenger===p)})}
+function op(){var l=am().slice();openClaims().forEach(function(i){if(l.indexOf(i.empfaenger)<0)l.push(i.empfaenger)});return l}
 function openOf(p){
-  var m=missing(p),f=S.fines.filter(function(x){return x.person===p&&!x.paid&&!x.verjaehrt&&x.betrag>0}),t=S.fines.filter(function(x){return x.person===p&&x.natural&&!x.erledigt&&!x.verjaehrt});
-  return {months:m,fines:f,tasks:t,total:Math.round((m.length*mdue(p)+f.reduce(function(a,x){return a+x.betrag},0))*100)/100};
+  var m=missing(p),f=S.fines.filter(function(x){return x.person===p&&!x.paid&&!x.verjaehrt&&x.betrag>0}),t=S.fines.filter(function(x){return x.person===p&&x.natural&&!x.erledigt&&!x.verjaehrt}),c=openClaims(p);
+  if(am().indexOf(p)<0){m=[]}
+  return {months:m,fines:f,tasks:t,claims:c,total:Math.round((m.length*mdue(p)+f.reduce(function(a,x){return a+x.betrag},0)+c.reduce(function(a,x){return a+x.betrag},0))*100)/100};
 }
 function openTotal(){
   var t=openInv().reduce(function(a,i){return a+i.betrag},0);
-  am().forEach(function(p){t+=openOf(p).total});
+  op().forEach(function(p){t+=openOf(p).total});
   return t;
 }
-function openCount(){var c=openInv().length;am().forEach(function(p){var o=openOf(p);if(o.total>0||o.tasks.length)c++});return c}
+function openCount(){var c=openInv().length;op().forEach(function(p){var o=openOf(p);if(o.total>0||o.tasks.length)c++});return c}
 function finesBy(sa){var o={};S.fines.forEach(function(f){if(f.verjaehrt||(sa&&f.saison!==sa))return;o[f.person]=(o[f.person]||0)+fineEinfach(f)});return Object.keys(o).filter(function(k){return o[k]>0}).map(function(k){return [k,o[k]]}).sort(function(a,b){return b[1]-a[1]})}
 
 /* ---------- Bezahlen: Texte, IBAN, QR ---------- */
@@ -306,6 +309,7 @@ function remindText(p){
   var o=openOf(p),L=['Hallo '+p+',','',o.total>0?'bei der Zugkasse stehen für dich noch '+eur(o.total)+' offen:':'bei der Zugkasse sind für dich noch Aufgaben offen:'];
   if(o.months.length)L.push('• Beitrag und Königsgeld '+o.months.map(mshort).join(', ')+' ('+o.months.length+' × '+eur(mdue(p))+')');
   o.fines.forEach(function(f){L.push('• Strafe: '+f.delikt+' '+fwhen(f,true)+' ('+eur(f.betrag)+')')});
+  o.claims.forEach(function(i){L.push('• '+i.text+' ('+eur(i.betrag)+')')});
   o.tasks.forEach(function(f){L.push('• Aufgabe: '+f.natural+' ('+f.delikt+')')});
   var pl=o.total>0?payLines(p):[];if(pl.length){L.push('');pl.forEach(function(x){L.push(x)})}
   L.push('','Danke dir!');
@@ -313,7 +317,7 @@ function remindText(p){
 }
 function groupText(){
   var L=['Offene Beträge in der Zugkasse, Stand '+fdate(TODAY)+':',''],sum=0;
-  am().forEach(function(p){var o=openOf(p);if(o.total>0){sum+=o.total;L.push('• '+p+': '+eur(o.total))}});
+  op().forEach(function(p){var o=openOf(p);if(o.total>0){sum+=o.total;L.push('• '+p+': '+eur(o.total))}});
   L.push('','Zusammen '+eur(sum)+'.');
   var s=S.settings;if(ibanOk(s.iban))L.push('IBAN '+ibanFmt(s.iban)+' ('+s.name+'), bitte mit deinem Namen im Verwendungszweck.');
   L.push('Danke euch!');
@@ -442,7 +446,7 @@ function vBeitrag(){
 
 function vOffen(){
   var h='',any=false;
-  var mem=am().filter(function(p){var o=openOf(p);return o.total>0||o.tasks.length});
+  var mem=op().filter(function(p){var o=openOf(p);return o.total>0||o.tasks.length});
   if(mem.length){
     any=true;
     h+='<button class="btn ghost" data-act="remindAll">Liste für die Gruppe erstellen</button>';
@@ -451,12 +455,13 @@ function vOffen(){
       h+='<section class="list"><div class="mh mhd"><span>'+esc(p)+'</span><b>'+eur(o.total)+'</b></div>';
       if(o.months.length)h+='<div class="row"><div class="main"><div class="t">Beitrag und Königsgeld</div><div class="s">'+o.months.map(mshort).join(', ')+' · '+o.months.length+' × '+eur(mdue(p))+'</div></div><button class="btn ghost small" data-act="payAllBeitrag" data-p="'+esc(p)+'">bezahlt</button></div>';
       o.fines.forEach(function(f){h+='<div class="row"><div class="main"><div class="t">'+esc(f.delikt)+'</div><div class="s">'+(fwhen(f)||'')+(f.text?' · '+esc(f.text):'')+' · '+eur(f.betrag)+'</div></div><button class="btn ghost small" data-act="payFine" data-id="'+f.id+'">bezahlt</button></div>'});
+      o.claims.forEach(function(i){var late=i.faellig<TODAY;h+='<div class="row"><button style="all:unset;flex:1;min-width:0;cursor:pointer" data-act="editInv" data-id="'+i.id+'"><div class="t">'+esc(i.text||'Forderung')+(i.beleg?CLIP:'')+'</div><div class="s">'+eur(i.betrag)+(late?' · überfällig seit ':' · fällig ')+fdate(i.faellig)+'</div></button><button class="btn ghost small" data-act="payInv" data-id="'+i.id+'">bezahlt</button></div>'});
       o.tasks.forEach(function(f){h+='<div class="row"><div class="main"><div class="t">Aufgabe: '+esc(f.natural)+'</div><div class="s">'+esc(f.delikt)+'</div></div><button class="btn ghost small" data-act="taskDone" data-id="'+f.id+'">erledigt</button></div>'});
       h+='<div class="row" style="gap:8px;min-height:0"><button class="btn small" style="flex:1" data-act="remind" data-p="'+esc(p)+'">Erinnern</button><button class="btn ghost small" style="flex:1" data-act="qr" data-p="'+esc(p)+'">QR-Code</button></div></section>';
     });
   }
   var iv=openInv();
-  h+='<div class="list"><div class="mh">Offene Rechnungen an uns</div>'+(iv.length?iv.map(function(i){var late=i.faellig<TODAY;return '<div class="row"><button style="all:unset;flex:1;min-width:0;cursor:pointer" data-act="editInv" data-id="'+i.id+'"><div class="t">'+esc(i.empfaenger)+(i.beleg?CLIP:'')+'</div><div class="s">'+esc(i.text)+'</div><div style="margin-top:4px"><span class="pill '+(late?'late':'open')+'">'+(late?'überfällig seit ':'fällig ')+fdate(i.faellig)+'</span></div></button><button class="btn small" data-act="payInv" data-id="'+i.id+'">'+eur(i.betrag)+' bezahlt</button></div>'}).join(''):'<div class="empty">Keine offenen Rechnungen.</div>')+'</div>';
+  h+='<div class="list"><div class="mh">Rechnungen, die wir bezahlen</div>'+(iv.length?iv.map(function(i){var late=i.faellig<TODAY;return '<div class="row"><button style="all:unset;flex:1;min-width:0;cursor:pointer" data-act="editInv" data-id="'+i.id+'"><div class="t">'+esc(i.empfaenger)+(i.beleg?CLIP:'')+'</div><div class="s">'+esc(i.text)+'</div><div style="margin-top:4px"><span class="pill '+(late?'late':'open')+'">'+(late?'überfällig seit ':'fällig ')+fdate(i.faellig)+'</span></div></button><button class="btn small" data-act="payInv" data-id="'+i.id+'">'+eur(i.betrag)+' bezahlt</button></div>'}).join(''):'<div class="empty">Keine offenen Rechnungen.</div>')+'</div>';
   if(iv.length)any=true;
   return h+(any?'':'<div class="card empty">Alles bezahlt.</div>');
 }
@@ -676,13 +681,21 @@ function formInv(i){
     isNew?null:function(){S.inventory=S.inventory.filter(function(x){return x.id!==i.id})});
 }
 function formInvoice(i){
-  var isNew=!i;i=i||{empfaenger:'',text:'',betrag:'',faellig:TODAY,paid:false};
-  openSheet(isNew?'Rechnung erfassen':'Rechnung ändern',fld('Von wem?','empfaenger','text',i.empfaenger)+fld('Wofür?','text','text',i.text)+fld('Betrag in €','betrag','number',i.betrag===''?'':String(i.betrag).replace('.',','))+fld('Fällig am','faellig','date',i.faellig)+belegField(),
-    function(v){var amt=num(v.betrag);if(!v.empfaenger.trim()||!amt){(v.empfaenger.trim()?$('#f_betrag'):$('#f_empfaenger')).focus();return false}
-      var rec={empfaenger:v.empfaenger.trim(),text:v.text.trim(),betrag:amt,faellig:v.faellig||TODAY};
+  var isNew=!i;i=i||{art:'aus',empfaenger:'',text:'',betrag:'',faellig:TODAY,paid:false};
+  var ART=['Rechnung an uns (wir zahlen)','Forderung an ein Mitglied (Mitglied zahlt uns)'],isIn=i.art==='ein';
+  openSheet(isNew?'Offenen Betrag erfassen':'Offenen Betrag ändern',
+    fld('Art','art','select',isIn?ART[1]:ART[0],ART)+
+    fld('Von wem? (Rechnung)','empfaenger','text',isIn?'':i.empfaenger)+
+    fld('Wer zahlt? (Mitglied)','person','select',isIn?i.empfaenger:am()[0],withCur(am(),isIn?i.empfaenger:am()[0]))+
+    fld('Wofür?','text','text',i.text)+fld('Betrag in €','betrag','number',i.betrag===''?'':String(i.betrag).replace('.',','))+fld('Fällig am','faellig','date',i.faellig)+belegField(),
+    function(v){var amt=num(v.betrag),ein=v.art===ART[1],who=ein?v.person:v.empfaenger.trim();
+      if(!who||!amt){(who?$('#f_betrag'):$('#f_empfaenger')).focus();return false}
+      var rec={art:ein?'ein':'aus',empfaenger:who,text:v.text.trim(),betrag:amt,faellig:v.faellig||TODAY};
       if(isNew){rec.id=nid();rec.paid=false;S.invoices.push(rec);i=rec}else{Object.assign(i,rec)}
       commitBeleg('i'+i.id,i);return true},
     isNew?null:function(){S.invoices=S.invoices.filter(function(x){return x.id!==i.id});bDel('i'+i.id)});
+  var upd=function(){var ein=$('#f_art').value===ART[1];$('#f_empfaenger').closest('.f').style.display=ein?'none':'';$('#f_person').closest('.f').style.display=ein?'':'none'};
+  $('#f_art').addEventListener('change',upd);upd();
   wireBeleg(isNew?null:'i'+i.id,!isNew&&i.beleg);
 }
 function formRule(r){
@@ -736,7 +749,7 @@ function quickMenu(){
     '<button type="button" class="btn" data-act="q" data-v="beit">Beitrag bezahlt</button>'+
     '<button type="button" class="btn" data-act="q" data-v="buch">Einnahme oder Ausgabe</button>'+
     '<button type="button" class="btn" data-act="q" data-v="fine">Strafe verhängen</button>'+
-    '<button type="button" class="btn" data-act="q" data-v="invoice">Rechnung erfassen</button>'+
+    '<button type="button" class="btn" data-act="q" data-v="invoice">Offenen Betrag erfassen</button>'+
     '<button type="button" class="btn" data-act="q" data-v="item">Gegenstand ins Inventar</button>'+
     '<button type="button" class="btn" data-act="q" data-v="rule">Regelmäßige Buchung</button></div>',null);
 }
@@ -829,9 +842,9 @@ document.addEventListener('click',function(e){
     case 'payFine':var f=find(S.fines);doit('Strafe bezahlt',function(){f.paid=true;syncFine(f)});break;
     case 'payInv':
       var iv=find(S.invoices);var sn2=JSON.stringify(S);iv.paid=true;
-      var bk={id:nid(),date:TODAY,type:'Sonstige Ausgabe',amount:iv.betrag,person:'',text:iv.empfaenger+': '+iv.text,invoiceId:iv.id};
+      var ein=iv.art==='ein',bk={id:nid(),date:TODAY,type:ein?'Sonstige Einnahme':'Sonstige Ausgabe',amount:iv.betrag,person:ein?iv.empfaenger:'',text:ein?iv.text:iv.empfaenger+': '+iv.text,invoiceId:iv.id};
       if(iv.beleg){bk.beleg=true;bGet('i'+iv.id).then(function(d){if(d)bPut('b'+bk.id,d)})}
-      S.bookings.push(bk);render();toast('Rechnung bezahlt',sn2);break;
+      S.bookings.push(bk);render();toast(ein?'Zahlung verbucht':'Rechnung bezahlt',sn2);break;
     case 'remind':remindSheet('Erinnerung an '+esc(p),remindText(p));break;
     case 'remindAll':remindSheet('Liste für die Gruppe',groupText());break;
     case 'qr':qrSheet(p);break;
